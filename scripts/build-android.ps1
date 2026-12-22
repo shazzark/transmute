@@ -2,10 +2,17 @@ param(
   [switch]$PrebuildOnly,
   [switch]$SkipPrebuild,
   [switch]$Release,
+  [switch]$PlayBundle,
   [string]$Architectures = 'armeabi-v7a'
 )
 
 $ErrorActionPreference = 'Stop'
+
+if ($PlayBundle) {
+  if ($PSBoundParameters.ContainsKey('Architectures')) { throw '-PlayBundle fixes both ARM architectures.' }
+  $Release = $true
+  $Architectures = 'armeabi-v7a,arm64-v8a'
+}
 
 if ($PrebuildOnly -and $SkipPrebuild) { throw 'Choose either -PrebuildOnly or -SkipPrebuild, not both.' }
 if ($PrebuildOnly -and $Release) { throw '-PrebuildOnly does not build a release APK; omit -Release.' }
@@ -194,7 +201,11 @@ try {
   }
 
   $gradleArgs = @('--no-daemon', '--max-workers=1', '--no-parallel', "-PreactNativeArchitectures=$Architectures")
-  if ($Release) {
+  if ($PlayBundle) {
+    # SoLoader looks under lib/x86_64 on ARM translation systems. Extract the
+    # selected ABI at install time so Android's native library directory works.
+    $gradleArgs += @('-Dorg.gradle.jvmargs=-Xmx1024m -XX:MaxMetaspaceSize=384m', '-Pexpo.useLegacyPackaging=true', ':app:bundleRelease')
+  } elseif ($Release) {
     $gradleArgs += @('clean', ':app:assembleRelease')
   } else {
     $gradleArgs += @('clean', ':app:assembleDebug')

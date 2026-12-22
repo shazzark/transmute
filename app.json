@@ -14,7 +14,8 @@
     },
     "android": {
       "package": "dev.transmute.app",
-      "versionCode": 2,
+      "versionCode": 3,
+      "allowBackup": false,
       "permissions": [
         "android.permission.FOREGROUND_SERVICE",
         "android.permission.FOREGROUND_SERVICE_DATA_SYNC",

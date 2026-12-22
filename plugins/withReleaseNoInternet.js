@@ -21,10 +21,26 @@ const RELEASE_MANIFEST = `<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Debug keeps INTERNET for the Metro connection; a release build requests nothing. -->
+    <!-- Metro and the development overlay are debug-only. Notifications are local. -->
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" tools:node="remove" />
+    <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" tools:node="remove" />
+    <application android:dataExtractionRules="@xml/transmute_backup_rules">
+        <receiver android:name="com.google.firebase.iid.FirebaseInstanceIdReceiver" tools:node="remove" />
+        <service android:name="com.google.firebase.messaging.FirebaseMessagingService" tools:node="remove" />
+        <service android:name="expo.modules.notifications.service.ExpoFirebaseMessagingService" tools:node="remove" />
+    </application>
 </manifest>
 `;
+
+// Android 12+ device transfers can ignore allowBackup on some devices.
+const exclusions = ['root', 'file', 'database', 'sharedpref', 'external',
+  'device_root', 'device_file', 'device_database', 'device_sharedpref']
+  .map(domain => `<exclude domain="${domain}" path="." />`).join('\n');
+const backupRules = `<data-extraction-rules>
+    <cloud-backup>${exclusions}</cloud-backup>
+    <device-transfer>${exclusions}</device-transfer>
+</data-extraction-rules>`;
 
 module.exports = function withReleaseNoInternet(config) {
   return withDangerousMod(config, [
@@ -38,6 +54,9 @@ module.exports = function withReleaseNoInternet(config) {
       );
       fs.mkdirSync(releaseDir, { recursive: true });
       fs.writeFileSync(path.join(releaseDir, 'AndroidManifest.xml'), RELEASE_MANIFEST, 'utf8');
+      const xml = path.join(releaseDir, 'res', 'xml');
+      fs.mkdirSync(xml, { recursive: true });
+      fs.writeFileSync(path.join(xml, 'transmute_backup_rules.xml'), backupRules, 'utf8');
       return config;
     },
   ]);
