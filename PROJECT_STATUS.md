@@ -1,8 +1,40 @@
-# Transmute Play candidate · 23 December 2026
+# Transmute Play readiness ? 23 December 2026
+
+**Code 4 is the current local candidate.** New personal account registration and payment remain incomplete. No Play upload, website deployment or GitHub beta publication. The [Console checklist and proposed Data safety answers](release/PLAY_CONSOLE.md), [listing](release/PLAY_LISTING.md), [policy](PRIVACY.md) and [notices](THIRD_PARTY_NOTICES.md) supersede earlier release plans.
+
+## Verified build
+
+- Source 79e23d4, including 00d566a and 169d92c. Built with scripts/build-android.ps1 -PlayBundle -SkipPrebuild against the existing generated Android project with versionCode aligned to app.json. Gradle passed in 22m 27s. This was incremental, with release lint analysis skipped. Recheck a fresh prebuild before replacing this candidate.
+- android/app/build/outputs/bundle/release/app-release.aab SHA-256 `31accd0570abcb56c33a0d1d2dca89372b45298a780f98159271f801c0c06b5d`. Jarsigner and bundletool validation passed. Upload certificate SHA-256 `1499d8f46061bcd589aac34bad7987c48bc3109dd923f9b128011ea2d965d662`. dev.transmute.app 0.2.0-beta.1 (4), target API 36.
+- All 58 native library hashes, alignments and dependencies match code 3. All 29 ARM64 ELF files align to 16 KB. ARMv7 has 20 at 4 KB and nine at 16 KB. The 32-bit results do not represent 64-bit page-size failures.
+- Manifest has backup disabled, no Internet or broad media permission. Conversion service is private, mask 0x2001. Uses mediaProcessing on API 35+, dataSync on 29?34. Also declares foreground service, notifications, vibration, boot, network state, wake lock, receiver protection, install referrer and launcher badges. Check Play declarations for both service types. Test timeout, cancellation and background completion on both OS paths.
+- TypeScript and Vitest passed (447 tests, 36 files). Production notice comparison passed (61 Metro packages, 35 distinct texts including Android supplements). See release/ANDROID_RUNTIME.tsv for Gradle metadata. This does not certify every upstream notice or SDK term.
+
+## Remaining distribution gates
+
+1. Before distributing binaries, review exact upstream notices and redistribution terms including Android SDK components and any required NOTICE attribution. Confirm FFmpeg LGPLv3, LAME and FriBidi obligations, static relinking, wrapper Apache terms, font and codec notices, and AVC/OpenH264 patent and territory rights. Do not assume Cisco covers a separately packaged binary. No modified-source rebuild has been proven. Verify the documented replacement path and resolve the upstream build-info version discrepancy against the pinned package. Retain modification and debugging rights.
+2. Publish the corresponding app commit and offer the free matching source download with clear directions alongside binary distribution. Ignored .local-recovery/transmute-play-4-sources.tar.gz (130324366 bytes) SHA-256 `2055d236664915da8fd1fbb00bfcf7cb542781057fa45795f961059ca8f24f90` and sidecar prepared locally. Fresh extraction matched all 14 source archives and wrapper ZIP against release/NATIVE_SOURCES.sha256. Keep available while distributing. Verify public downloads before release. No release asset uploaded.
+3. Confirm support and retention practices, public policy accessibility, Data safety for all SDKs and active versions, pricing, age groups, countries, service videos and dashboard declarations. Complete registration, internal test, closed test and production access per owner checklist.
+4. Repeat conversion and playback on the actual Play delivery. A13 acceptance below is for code 3 only. **Physical ARM64 pending a tester.** Record model, ABI, page size, Play version, streams, decoded frames, audio sync, captions, GIF animation, background behavior, save/share and recovery. A translated emulator is insufficient.
+
+## Emulator investigation
+
+Code 3 exit history includes an input focus timeout (5001 ms) after update. A cold relaunch reached the UI in 9393 ms. Skipped frames and system UI stalls accompanied this. No repeatable app-specific ANR cause or definitive main-thread trace. Separately, opening the system picker under memory pressure repeatedly resulted in LOW_MEMORY exits while backgrounded (importance 400, about 392 MB RSS on a 2 GB emulator). Returning can lose the pending selection. Retry works. Expo DocumentPicker holds pendingPromise in memory and the JS caller awaits the copy before recording a job. Process death loses that request. Persisted Results are separate. Next regression test should kill only the background app on a disposable emulator while the picker is open, then confirm a retry prompt or restored selection and intact prior Results.
+
+## Code 4 emulator smoke test
+
+Bundletool universal APK (local debug signer) SHA-256 `ed79803b57000b8bfd25aaf4539ef32f02cdf7852a69827818fbf6f6e8b1d5c7`. Disposable read-only Pixel_5, API 37 x86_64, 16384-byte pages using ARM translation. Install passed. Boot took 381435 ms. First launch timed out at 22068 ms and Android recorded LOW_MEMORY at foreground importance 100, RSS 330 MB. System UI was unresponsive and phone and Google services also timed out. A retry reached Home. This confirms memory pressure and a startup risk. It does not isolate a Transmute crash or prove reliable startup. No code 4 conversion or playback acceptance inferred.
+
+The retry reached Convert. Home and Convert store captures are in release/store. A subsequent picker attempt was interrupted by another System UI timeout, with the Transmute process still present. Controlled picker process-death testing remains open. The emulator was stopped. The public GitHub policy opened signed out (HTTP 200 with policy heading). Source through 79e23d4 was confirmed on origin/main.
+
+---
+
+## Historical evidence through code 3
+
 
 **Conversion integrity update, 23 December 2026.** The missing-video reproduction passes on the A13 and 16 KB emulator. Publication remains pending. No Play Console upload, GitHub release, push or deployment was performed. The earlier builds below are historical.
 
-## Current signed build
+## Code 3 signed build
 
 Built from 00d566a plus the conversion fixes in this commit via scripts/build-android.ps1 -PlayBundle -SkipPrebuild. No native configuration change. The final Gradle run succeeded in 5m 38s. TypeScript passed. Vitest passed 446 tests in 36 files, including false success, missing frames, cover art, lost audio, GIF, malformed subtitles, repeated native inspections and scratch cleanup.
 
