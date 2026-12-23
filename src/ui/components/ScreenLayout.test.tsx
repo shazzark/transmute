@@ -38,7 +38,7 @@ describe('ScreenLayout', () => {
       expect.objectContaining({ top: 24, right: 12, bottom: layout.tabBarHeight + 32, left: 8 }),
     ]));
     expect(content?.props.style).toEqual(expect.objectContaining({
-      paddingTop: layout.screenPadding,
+      paddingTop: 4,
       paddingHorizontal: layout.screenPadding,
     }));
 

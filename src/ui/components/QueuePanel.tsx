@@ -1,13 +1,8 @@
+import { kit, MediaTile } from './Design';
 import React, { type ReactNode } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 
-import {
-  canRetry,
-  isCancellable,
-  queueCounts,
-  type QueueJob,
-  type QueueState,
-} from '../../domain/queue';
+import { canRetry, isCancellable, queueCounts, type QueueJob, type QueueState } from '../../domain/queue';
 import { formatBytes, queueStatusLabel } from '../format';
 import { color, layout, radius, spacing, type, weight } from '../tokens';
 import { ProgressBar, type ProgressTone } from './ProgressBar';
@@ -41,9 +36,9 @@ const TONES: Record<QueueJob['status'], ProgressTone> = {
 /** A sentence that says how much of the batch is left, in the user's terms. */
 function summaryLine(state: QueueState): string {
   const counts = queueCounts(state);
-  const parts = [`${counts.total} ${counts.total === 1 ? 'video' : 'videos'}`];
+  const parts = [];
   if (counts.converting > 0) {
-    parts.push('converting now');
+    parts.push(`${counts.converting} converting`);
   }
   if (counts.queued > 0) {
     parts.push(`${counts.queued} waiting`);
@@ -52,7 +47,7 @@ function summaryLine(state: QueueState): string {
   if (finished > 0 && counts.converting === 0 && counts.queued === 0) {
     parts.push('all finished');
   }
-  return parts.join(' · ');
+  return parts.join(' · ') || 'No jobs yet';
 }
 
 function JobRow({
@@ -72,7 +67,7 @@ function JobRow({
 }): React.JSX.Element {
   const status = queueStatusLabel(job);
   const size = formatBytes(job.source.sizeBytes);
-  const showBar = job.status === 'converting' || job.status === 'complete';
+  const showBar = job.status === 'converting';
   const percent = job.indeterminate ? null : job.progress;
 
   return (
@@ -80,32 +75,35 @@ function JobRow({
       style={[styles.row, focused ? styles.rowFocused : null]}
       accessibilityLabel={`${job.source.name}, ${status}`}
     >
-      <Text style={styles.name} allowFontScaling numberOfLines={2}>
-        {job.source.name}
-      </Text>
-      <Text style={[styles.status, job.status === 'failed' ? styles.statusFailed : null]} allowFontScaling>
-        {size === null ? status : `${status} · ${size}`}
-      </Text>
-
-      {showBar ? (
-        <ProgressBar
-          percent={job.status === 'complete' ? 100 : percent}
-          tone={TONES[job.status]}
-          label={`${job.source.name}: ${status}`}
-        />
-      ) : null}
-
-      {job.status === 'failed' && job.failure ? (
-        <>
-          <Text style={styles.failure} allowFontScaling>
-            {job.failure.message}
+      <View style={kit.horizontal}>
+        <MediaTile mime={job.source.mimeType} />
+        <View style={{ flex: 1, gap: 4 }}>
+          <Text style={styles.name} allowFontScaling numberOfLines={2}>
+            {job.output?.name ?? job.source.name}
           </Text>
-          <Text style={styles.failure} allowFontScaling>
-            {job.failure.recovery}
+          <Text
+            style={[styles.status, job.status === 'failed' ? styles.statusFailed : null]}
+            allowFontScaling
+          >
+            {size === null ? status : `${status} · ${size}`}
           </Text>
-        </>
-      ) : null}
 
+          {showBar ? (
+            <ProgressBar percent={percent} tone={TONES[job.status]} label={`${job.source.name}: ${status}`} />
+          ) : null}
+
+          {job.status === 'failed' && job.failure ? (
+            <>
+              <Text style={styles.failure} allowFontScaling>
+                {job.failure.message}
+              </Text>
+              <Text style={styles.failure} allowFontScaling>
+                {job.failure.recovery}
+              </Text>
+            </>
+          ) : null}
+        </View>
+      </View>
       <View style={styles.actions}>
         {isCancellable(job) ? (
           <SecondaryButton
@@ -113,7 +111,11 @@ function JobRow({
             onPress={onCancel}
             disabled={disabled || job.cancelRequested}
             destructive
-            accessibilityLabel={job.status === 'queued' ? `Remove ${job.source.name} from the queue` : `Cancel ${job.source.name}`}
+            accessibilityLabel={
+              job.status === 'queued'
+                ? `Remove ${job.source.name} from the queue`
+                : `Cancel ${job.source.name}`
+            }
           />
         ) : null}
         {canRetry(job) ? (
@@ -126,9 +128,9 @@ function JobRow({
         ) : null}
         {job.status === 'complete' ? (
           <SecondaryButton
-            label={focused ? 'Showing' : 'Show file'}
+            label="Open result"
             onPress={onSelect}
-            disabled={disabled || focused}
+            disabled={disabled}
             accessibilityLabel={`Show the converted ${job.source.name}`}
           />
         ) : null}
@@ -161,67 +163,92 @@ export function QueuePanel({
 }: QueuePanelProps): React.JSX.Element {
   const counts = queueCounts(state);
   const canCancelAll = counts.queued > 0 || counts.converting > 0;
+  const sections = {
+    converting: 'Converting',
+    queued: 'Waiting',
+    complete: 'Completed',
+    failed: 'Failed',
+    cancelled: 'Cancelled',
+  };
+  const jobs = (Object.keys(sections) as QueueJob['status'][]).flatMap((status) =>
+    state.jobs.filter((job) => job.status === status),
+  );
   const finished = counts.total - counts.queued - counts.converting;
 
   return (
     <FlatList
       style={styles.list}
       contentContainerStyle={styles.panel}
-      data={state.jobs}
+      data={jobs}
       keyExtractor={(job) => job.id}
       initialNumToRender={8}
       maxToRenderPerBatch={8}
       windowSize={7}
-      ListHeaderComponent={(
+      ListHeaderComponent={
         <>
           {leadingContent}
           <View style={styles.header}>
-            <Text style={styles.label} allowFontScaling accessibilityRole="header">Your conversions</Text>
-            <Text style={styles.summary} allowFontScaling>Track progress and open completed files in Results</Text>
+            <Text style={styles.label} allowFontScaling accessibilityRole="header">
+              Your conversions
+            </Text>
+            <Text style={styles.summary} allowFontScaling>
+              {summaryLine(state)}
+            </Text>
           </View>
         </>
-      )}
-      ListEmptyComponent={(
+      }
+      ListEmptyComponent={
         <View style={styles.emptyState}>
-          <Text style={styles.summary} allowFontScaling>No active conversions.</Text>
-          <Text style={styles.summary} allowFontScaling>Unfinished jobs stay in this session. Completed files are in Results.</Text>
+          <Text style={styles.summary} allowFontScaling>
+            No active conversions.
+          </Text>
+          <Text style={styles.summary} allowFontScaling>
+            Unfinished jobs stay in this session. Completed files are in Results.
+          </Text>
           {onChooseVideos ? <SecondaryButton label="Choose videos" onPress={onChooseVideos} /> : null}
         </View>
-      )}
-      renderItem={({ item: job }) => (
-        <JobRow
-          job={job}
-          focused={job.id === focusId}
-          disabled={disabled}
-          onCancel={() => onCancelJob(job)}
-          onRetry={() => onRetryJob(job)}
-          onSelect={() => onSelectJob(job)}
-        />
-      )}
-      ListFooterComponent={(
+      }
+      renderItem={({ item: job, index }) => (
         <>
-      <View style={styles.actions}>
-        {canCancelAll ? (
-          <SecondaryButton
-            label="Cancel all"
-            onPress={onCancelAll}
+          {jobs[index - 1]?.status !== job.status ? (
+            <Text style={[kit.label, { marginVertical: 8 }]}>
+              {sections[job.status]} ({counts[job.status]})
+            </Text>
+          ) : null}
+          <JobRow
+            job={job}
+            focused={job.id === focusId}
             disabled={disabled}
-            destructive
-            accessibilityLabel="Cancel every conversion in the queue"
+            onCancel={() => onCancelJob(job)}
+            onRetry={() => onRetryJob(job)}
+            onSelect={() => onSelectJob(job)}
           />
-        ) : null}
-        {finished > 0 ? (
-          <SecondaryButton
-            label="Clear finished"
-            onPress={onClearFinished}
-            disabled={disabled}
-            accessibilityLabel="Remove finished, failed, and cancelled rows from the queue"
-          />
-        ) : null}
-      </View>
-          {trailingContent}
         </>
       )}
+      ListFooterComponent={
+        <>
+          <View style={styles.actions}>
+            {canCancelAll ? (
+              <SecondaryButton
+                label="Cancel all"
+                onPress={onCancelAll}
+                disabled={disabled}
+                destructive
+                accessibilityLabel="Cancel every conversion in the queue"
+              />
+            ) : null}
+            {finished > 0 ? (
+              <SecondaryButton
+                label="Clear finished"
+                onPress={onClearFinished}
+                disabled={disabled}
+                accessibilityLabel="Remove finished, failed, and cancelled rows from the queue"
+              />
+            ) : null}
+          </View>
+          {trailingContent}
+        </>
+      }
     />
   );
 }
@@ -238,26 +265,9 @@ const styles = StyleSheet.create({
   list: {
     flex: 1,
   },
-  header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'baseline',
-    gap: spacing.sm,
-  },
-  label: {
-    fontSize: type.label.fontSize,
-    lineHeight: type.label.lineHeight,
-    color: color.textSecondary,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
-  },
-  summary: {
-    flexShrink: 1,
-    fontSize: type.caption.fontSize,
-    lineHeight: type.caption.lineHeight,
-    color: color.textSecondary,
-    textAlign: 'right',
-  },
+  header: { gap: 4 },
+  label: { ...type.display, color: color.textPrimary, fontWeight: '800' },
+  summary: { ...type.body, color: color.textSecondary },
   row: {
     backgroundColor: color.surface,
     borderRadius: radius.card,

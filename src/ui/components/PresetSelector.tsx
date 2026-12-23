@@ -36,32 +36,42 @@ export function PresetSelector({
 }: PresetSelectorProps): React.JSX.Element {
   return (
     <View style={styles.groups} accessibilityRole="radiogroup">
-      {([
-        ['video', 'Video Formats'],
-        ['audio', 'Audio Formats'],
-      ] as const).map(([kind, label]) => (
+      {(
+        [
+          ['video', 'Video formats'],
+          ['audio', 'Audio formats'],
+          ['gif', ''],
+        ] as const
+      ).map(([kind, label]) => (
         <View key={kind} style={styles.group}>
-          <Text style={styles.groupLabel} accessibilityRole="header">{label}</Text>
+          {label ? (
+            <Text style={styles.groupLabel} accessibilityRole="header">
+              {label}
+            </Text>
+          ) : null}
           <View style={styles.grid}>
-            {PRESETS.filter((preset) => preset.kind === kind).map((preset) => {
-              const resolvedAvailability = resolveAvailability(preset, buildEncoders, {
-                hasVideo: inputHasVideo,
-                hasAudio: inputHasAudio,
-              });
-              const availability = preset.id === 'gif' && (buildMuxers === null || !buildMuxers.includes('gif'))
-                ? { available: false, reason: 'This build cannot write the GIF container.' }
-                : resolvedAvailability;
-              return (
-                <PresetTile
-                  key={preset.id}
-                  preset={preset}
-                  availability={availability}
-                  selected={preset.id === selectedId}
-                  disabled={disabled || !availability.available}
-                  onSelect={onSelect}
-                />
-              );
-            })}
+            {PRESETS.filter((preset) => (preset.id === 'gif' ? kind === 'gif' : preset.kind === kind)).map(
+              (preset) => {
+                const resolvedAvailability = resolveAvailability(preset, buildEncoders, {
+                  hasVideo: inputHasVideo,
+                  hasAudio: inputHasAudio,
+                });
+                const availability =
+                  preset.id === 'gif' && (buildMuxers === null || !buildMuxers.includes('gif'))
+                    ? { available: false, reason: 'This build cannot write the GIF container.' }
+                    : resolvedAvailability;
+                return (
+                  <PresetTile
+                    key={preset.id}
+                    preset={preset}
+                    availability={availability}
+                    selected={preset.id === selectedId}
+                    disabled={disabled || !availability.available}
+                    onSelect={onSelect}
+                  />
+                );
+              },
+            )}
           </View>
         </View>
       ))}
@@ -97,6 +107,7 @@ function PresetTile({
       onPress={() => onSelect(preset.id)}
       style={({ pressed }) => [
         styles.tile,
+        preset.id === 'gif' || !availability.available ? { flexBasis: '100%' } : null,
         selected ? styles.tileSelected : null,
         pressed && !disabled ? styles.tilePressed : null,
       ]}
@@ -110,22 +121,10 @@ function PresetTile({
           ]}
           allowFontScaling
         >
-          {preset.label}
+          {preset.id === 'gif' ? 'Animated GIF   >' : preset.label}
         </Text>
-        {selected ? (
-          <Text
-            style={styles.check}
-            allowFontScaling
-            accessibilityElementsHidden
-            importantForAccessibility="no-hide-descendants"
-          >
-            ✓
-          </Text>
-        ) : null}
       </View>
-      <Text style={styles.tileDetail} allowFontScaling>
-        {preset.detail}
-      </Text>
+
       {!availability.available ? (
         <Text style={styles.tileNote} allowFontScaling>
           {availability.reason}
@@ -146,7 +145,7 @@ const styles = StyleSheet.create({
     color: color.textSecondary,
     fontSize: type.label.fontSize,
     lineHeight: type.label.lineHeight,
-    textTransform: 'uppercase',
+    fontWeight: '600',
     letterSpacing: 0.5,
   },
   grid: {
@@ -155,9 +154,9 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
   },
   tile: {
-    flexBasis: '30%',
+    flexBasis: '21%',
     flexGrow: 1,
-    minWidth: 96,
+    minWidth: 68,
     minHeight: touchTarget,
     justifyContent: 'center',
     gap: spacing.xs,
@@ -165,12 +164,12 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: color.border,
     backgroundColor: color.surface,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.md,
+    paddingHorizontal: spacing.xs,
+    paddingVertical: spacing.xs,
   },
   tileSelected: {
     borderColor: color.accent,
-    backgroundColor: color.surfaceRaised,
+    backgroundColor: color.accent,
   },
   tilePressed: {
     backgroundColor: color.surfaceRaised,
@@ -178,19 +177,17 @@ const styles = StyleSheet.create({
   tileHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     gap: spacing.xs,
   },
   tileLabel: {
     flexShrink: 1,
-    fontSize: type.bodyLarge.fontSize,
-    lineHeight: type.bodyLarge.lineHeight,
+    fontSize: type.body.fontSize,
+    lineHeight: type.body.lineHeight,
     fontWeight: weight.title,
     color: color.textPrimary,
   },
-  tileLabelSelected: {
-    color: color.accent,
-  },
+  tileLabelSelected: { color: color.accentInk },
   tileLabelDisabled: {
     color: color.textSecondary,
   },

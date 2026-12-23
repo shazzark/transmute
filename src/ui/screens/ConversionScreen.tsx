@@ -1,6 +1,7 @@
+import { Icon, kit, MediaTile, Setting } from '../components/Design';
 import React, { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 import brandMark from '../../../assets/brand-mark.png';
-import { AccessibilityInfo, Animated, AppState, Image, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { AccessibilityInfo, Animated, AppState, useWindowDimensions, Image, Linking, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 import * as Sharing from 'expo-sharing';
@@ -87,10 +88,8 @@ import { Banner } from '../components/Banner';
 import { BrandHeader, BrandMark } from '../components/BrandHeader';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { ScreenLayout } from '../components/ScreenLayout';
-import { ConversionSummary } from '../components/ConversionSummary';
 import { PresetSelector } from '../components/PresetSelector';
 import { PrimaryButton } from '../components/PrimaryButton';
-import { ProgressPanel } from '../components/ProgressPanel';
 import { QueuePanel } from '../components/QueuePanel';
 import { SavePanel } from '../components/SavePanel';
 import { SecondaryButton } from '../components/SecondaryButton';
@@ -178,6 +177,8 @@ const resultHistoryPorts: ResultHistoryPorts = {
 export function ConversionScreen(): React.JSX.Element {
   const router = useRouter();
   const pathname = usePathname();
+  const { width, fontScale } = useWindowDimensions();
+  const spaciousText = fontScale > 1.25 || width < 355;
   const rootNavigationState = useRootNavigationState();
   const detailsId = pathname.startsWith('/results/') ? pathname.slice('/results/'.length) : null;
   const showHome = pathname === '/' || pathname === '/index';
@@ -229,7 +230,13 @@ export function ConversionScreen(): React.JSX.Element {
   const [introVisible, setIntroVisible] = useState(false);
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [introReducedMotion, setIntroReducedMotion] = useState(false);
-  const introPath = useRef(pathname);
+  const [subtitleOpen, setSubtitleOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
+  const [supportOpen, setSupportOpen] = useState(false);
+  const openNotifications = () => {
+    void Linking.sendIntent('android.settings.APP_NOTIFICATION_SETTINGS', [{key:'android.provider.extra.APP_PACKAGE',value:'dev.transmute.app'}])
+      .catch(() => Linking.openSettings());
+  };
 
   const cancelSignal = useRef<CancelSignal>({ cancelled: false });
   /** Guards the picker and the subtitle tools, which must not overlap. */
@@ -286,14 +293,14 @@ export function ConversionScreen(): React.JSX.Element {
     focusedJob !== null && focusedJob.status === 'complete' ? focusedJob.output : null;
   const focusedHistory = detailsId === null ? null : history.find((record) => record.id === detailsId) ?? null;
   const historyOutput = focusedHistory === null ? null : outputFileForHistory(focusedHistory);
-  const finishedOutput = historyOutput ?? queueOutput;
+  const finishedOutput = detailsId === null ? queueOutput : historyOutput;
 
   useEffect(() => {
-    if (!showResults || !recoveryReady) return;
+    if ((!showHome && !showResults) || !recoveryReady) return;
     void refreshHistory().catch(() => {
       setRecoveryNotice('Saved conversion history could not be refreshed. Restart Transmute and try again.');
     });
-  }, [showResults, recoveryReady, refreshHistory]);
+  }, [showHome, showResults, recoveryReady, refreshHistory]);
 
   useEffect(() => {
     if (focusedHistory?.status !== 'completed' || focusedHistory.outputRelativePath === null) return;
@@ -1133,15 +1140,21 @@ export function ConversionScreen(): React.JSX.Element {
 
   // Show the assembly animation only on a normal cold launch; notification launches skip it.
   useEffect(() => {
-    if (introAlreadyShown) return;
-    introAlreadyShown = true;
+    if (introAlreadyShown || !rootNavigationState?.key) return;
+    if (!showHome) { introAlreadyShown = true; return; }
     let active = true;
     let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
     void (async () => {
       const response = await Notifications.getLastNotificationResponseAsync().catch(() => null);
-      if (!active || !shouldPlayOpeningIntro(introPath.current, response?.notification.request.content.data)) return;
+      if (!active) return;
+      if (!shouldPlayOpeningIntro(pathname, response?.notification.request.content.data) || handledNotification.current) {
+        introAlreadyShown = true;
+        return;
+      }
       const reducedMotion = await AccessibilityInfo.isReduceMotionEnabled().catch(() => true);
       if (!active) return;
+      // A discarded mount must not consume the process-wide cold launch.
+      introAlreadyShown = true;
       setIntroReducedMotion(reducedMotion);
       setIntroVisible(true);
       const duration = reducedMotion ? 350 : 1550;
@@ -1151,15 +1164,59 @@ export function ConversionScreen(): React.JSX.Element {
       active = false;
       if (fallbackTimer !== undefined) clearTimeout(fallbackTimer);
     };
-  }, []);
+  }, [rootNavigationState?.key, pathname, showHome]);
 
   useEffect(() => {
     if (pathname !== '/' && pathname !== '/index') setIntroVisible(false);
   }, [pathname]);
 
+  const recent = history.filter(record => record.status === 'completed' && record.outputRelativePath !== null).slice(0,3);
+  function renderResult(record: HistoryRecord, compact = false) {
+    const file = record.status === 'completed' ? outputFileForHistory(record) : null;
+    const subtitle = record.operation === 'subtitle-extraction';
+    const name = record.outputName ?? record.sourceName;
+    const open = () => { saveDispatch({ type: 'save/reset' }); router.push(`/results/${record.id}` as never); };
+    const sideBySide = !compact && !spaciousText;
+    const preview = <MediaTile fullWidth={sideBySide} mime={subtitle ? 'text/plain' : record.outputMimeType} uri={file?.path} />;
+    return <View key={record.id} style={[styles.resultRow,sideBySide && kit.horizontal]}>
+      {sideBySide ? <Pressable accessibilityRole="button" accessibilityLabel={'Open ' + name} onPress={open} style={{width:'35%',alignSelf:'stretch'}}>{preview}</Pressable> : null}
+      <View style={sideBySide ? {flex:1,gap:6} : {gap:6}}>
+      <Pressable style={kit.horizontal} onPress={open} accessibilityRole="button" accessibilityLabel={`Open ${historyStatusLabel(record.status)} result ${name}`}>
+        {sideBySide ? null : preview}
+        <View style={{flex:1,gap:4}}>
+          <Text style={kit.label}>{name}</Text>
+          <Text style={kit.meta}>{name.split('.').pop()?.toUpperCase()}{record.outputSizeBytes === null ? '' : ' · ' + formatBytes(record.outputSizeBytes)}</Text>
+          {!compact ? <Text style={[kit.meta,file && {color:color.accent}]}>{file ? 'Ready' : historyStatusLabel(record.status)}</Text> : null}
+          {record.failureMessage ? <Text style={kit.meta}>{record.failureMessage}</Text> : null}
+        </View>
+        <Text style={kit.label}>⋮</Text>
+      </Pressable>
+      {!compact && file ? <View style={kit.wrap}>
+        <Pressable accessibilityRole="button" style={[kit.action,{backgroundColor:color.accent,borderColor:color.accent}]}
+          disabled={historyBusy || saveState.status === 'saving'} onPress={() => {
+            open();
+            if (!subtitle && record.outputRelativePath) {
+              void durableOutputStore.exists(record.outputRelativePath).then(exists => {
+                if (exists) void attemptSave('photos',file);
+              }).catch(() => undefined);
+            }
+          }}>
+          <Text style={[kit.label,{fontSize:14,color:color.accentInk}]}>{subtitle ? 'Read subtitles' : 'Save to Phone'}</Text>
+        </Pressable>
+        <Pressable accessibilityRole="button" style={kit.action} disabled={historyBusy} onPress={() => { void handleShare(file); }}>
+          <Text style={[kit.label,{fontSize:14}]}>Share</Text>
+        </Pressable>
+      </View> : null}
+      </View>
+    </View>;
+  }
+
   return (
     <View style={styles.screen} pointerEvents="box-none">
       <ScreenLayout>
+      <View style={{maxWidth:layout.maxContentWidth,width:'100%',alignSelf:'center',marginBottom:8}}>
+        <BrandHeader onActivity={() => router.push('/activity' as never)} />
+      </View>
       {showQueue ? (
         <QueuePanel
           state={queue}
@@ -1167,29 +1224,21 @@ export function ConversionScreen(): React.JSX.Element {
           disabled={saveState.status === 'saving'}
           onCancelJob={handleCancelJob}
           onRetryJob={handleRetryJob}
-          onSelectJob={handleSelectJob}
+          onSelectJob={job => {
+            handleSelectJob(job);
+            const match = job.output && history.find(record => outputFileForHistory(record)?.path === job.output?.path);
+            router.push((match ? '/results/' + match.id : '/results') as never);
+          }}
           onCancelAll={handleCancelAll}
           onClearFinished={handleClearFinished}
           onChooseVideos={() => router.push('/convert' as never)}
           leadingContent={(
             <View style={styles.inner}>
-              <View style={styles.header}>
-                <BrandHeader />
-                <Text style={styles.subtitle} allowFontScaling>
-                  Convert videos or extract audio on this device. Nothing is uploaded.
-                </Text>
-              </View>
+
               {notificationNotice !== null ? (
                 <Banner variant="info" title="No progress notification" message={notificationNotice} />
               ) : null}
-              {running !== null ? (
-                <ProgressPanel
-                  phaseLabel={`Converting ${positionOf(queue, running.id)} of ${queue.jobs.length}: ${running.source.name}`}
-                  percent={running.indeterminate ? null : running.progress}
-                  elapsedMs={running.elapsedMs}
-                  variant={running.indeterminate ? 'indeterminate' : 'determinate'}
-                />
-              ) : null}
+
             </View>
           )}
           trailingContent={batchSummary !== null && running === null ? (
@@ -1205,53 +1254,72 @@ export function ConversionScreen(): React.JSX.Element {
         />
       ) : (
       <ScrollView
+        key={pathname}
         contentContainerStyle={styles.content}
         style={styles.scroll}
       >
         <View style={styles.inner}>
-          {showHome ? (
-            <HomeDashboard
-              queue={queue}
-              running={running}
-              onConvert={() => router.push('/convert' as never)}
-              onVideo={() => { handleSelectPreset('mp4'); router.push('/convert' as never); }}
-              onAudio={() => { handleSelectPreset('mp3'); router.push('/convert' as never); }}
-              onSubtitles={() => { handleSelectPreset('mp4'); router.push('/convert' as never); }}
-              onActivity={() => router.push('/activity' as never)}
-              onQueue={() => router.push('/queue' as never)}
-              onResults={() => router.push('/results' as never)}
-            />
-          ) : null}
+          {showHome ? <View style={styles.dashboard}>
+            <Entrance delay={75}><View style={styles.introCopy}>
+              <Text style={styles.title} accessibilityRole="header">Your media. Your way.</Text>
+              <Text style={styles.subtitle}>Convert video and audio offline.</Text>
+            </View></Entrance>
+            <Entrance delay={150}><Pressable accessibilityRole="button" accessibilityLabel="Convert media" style={styles.primaryCard} onPress={() => router.push('/convert' as never)}>
+              <Text style={styles.primaryCardTitle}>＋  Convert media</Text>
+            </Pressable></Entrance>
+            <Entrance delay={225}><View style={kit.wrap}>
+              {([
+                ['video','Video','Video conversion','mp4'],
+                ['audio','Audio','Extract audio','mp3'],
+                ['gif','GIF','Animated GIF','gif'],
+                ['subtitles','Subtitles','Subtitle tools','mp4'],
+              ] as const).map(([icon,label,description,id]) =>
+                <Pressable key={icon} accessibilityRole="button" accessibilityLabel={description}
+                  style={[kit.group,kit.shortcut, spaciousText && {flexBasis:'44%'}]} onPress={() => {
+                    handleSelectPreset(id);
+                    setSubtitleOpen(icon === 'subtitles');
+                    router.push('/convert' as never);
+                  }}>
+                  <Icon name={icon} tint={icon === 'audio' ? color.brandAmber : icon === 'subtitles' ? color.textSecondary : color.accent} />
+                  <Text style={[kit.label,{textAlign:'center',fontSize:15}]}>{label}</Text>
+                </Pressable>)}
+            </View></Entrance>
+            {running ? <Pressable style={styles.resultRow} accessibilityRole="button" onPress={() => router.push('/queue' as never)}>
+              <Text style={kit.label}>Converting {running.source.name}</Text>
+            </Pressable> : null}
+            <View style={styles.sectionHeading}>
+              <Text style={styles.sectionLabel}>Recent results</Text>
+              <Pressable style={kit.link} accessibilityRole="button" onPress={() => router.push('/results' as never)}>
+                <Text style={kit.linkText}>See all ›</Text>
+              </Pressable>
+            </View>
+            {recent.map(record => renderResult(record,true))}
+            {!recent.length ? <Text style={kit.meta}>Finished files will appear here.</Text> : null}
+          </View> : null}
           {showHome && recoveryNotice !== null ? (
             <Banner variant="warning" title="Interrupted conversion" message={recoveryNotice} />
           ) : null}
-          {showConvert ? <View style={styles.header}>
-            <BrandHeader />
-            <Text style={styles.subtitle} allowFontScaling>
-              Convert video or extract audio on this device. Nothing is uploaded.
-            </Text>
-          </View> : null}
+          {showConvert ? <Text style={styles.title} accessibilityRole="header">Convert media</Text> : null}
 
           {showConvert ? <View style={styles.section}>
-            <Text style={styles.sectionLabel} allowFontScaling accessibilityRole="header">
-              Source files
-            </Text>
-            {queue.jobs.length === 0 ? (
-              <PrimaryButton
-                label="Select videos"
-                onPress={handleChoose}
-                disabled={busy || subtitleBusy || !recoveryReady}
-                accessibilityLabel="Select one or more videos or audio files to convert"
-              />
-            ) : (
-              <SecondaryButton
-                label="Add videos"
-                onPress={handleChoose}
-                disabled={busy || subtitleBusy}
-                accessibilityLabel="Add more files to the queue"
-              />
-            )}
-            {previewJob !== null ? (
+            <Pressable style={[kit.action,{borderColor:color.accent}]} accessibilityRole="button"
+              accessibilityLabel={queue.jobs.length ? 'Add more files to the queue' : 'Select one or more videos or audio files to convert'}
+              onPress={handleChoose} disabled={busy || subtitleBusy || !recoveryReady}>
+              <Text style={kit.linkText}>＋  Add videos</Text>
+            </Pressable>
+            {queue.jobs.filter(job => job.status === 'queued').slice(0,3).map(job =>
+              <View key={job.id} style={[kit.group,kit.row]}>
+                <MediaTile mime={job.source.mimeType} />
+                <View style={{flex:1}}>
+                  <Text style={kit.label}>{job.source.name}</Text>
+                  <Text style={kit.meta}>{job.source.name.split('.').pop()?.toUpperCase()} {previewJob?.id === job.id && state.summary?.durationMs ? Math.round(state.summary.durationMs / 1000) + 's ' : ''}{formatBytes(job.source.sizeBytes)}</Text>
+                </View>
+                <Pressable accessibilityRole="button" accessibilityLabel={'Remove ' + job.source.name} style={kit.link} onPress={() => handleCancelJob(job)}>
+                  <Text style={kit.label}>✕</Text>
+                </Pressable>
+              </View>)}
+            {queuedCount > 3 ? <Text style={kit.meta}>{queuedCount - 3} more in Queue</Text> : null}
+            {previewJob !== null && summaryState !== 'ready' ? (
               <VideoPreviewCard
                 state={summaryState}
                 name={previewJob.source.name}
@@ -1274,23 +1342,6 @@ export function ConversionScreen(): React.JSX.Element {
 
           {showConvert && recoveryNotice !== null ? (
             <Banner variant="warning" title="Interrupted conversion" message={recoveryNotice} />
-          ) : null}
-
-          {showQueue && queue.jobs.length > 0 ? (
-            <QueuePanel
-              state={queue}
-              focusId={focusId}
-              disabled={saveState.status === 'saving'}
-              onCancelJob={handleCancelJob}
-              onRetryJob={handleRetryJob}
-              onSelectJob={handleSelectJob}
-              onCancelAll={handleCancelAll}
-              onClearFinished={handleClearFinished}
-            />
-          ) : null}
-
-          {showQueue && notificationNotice !== null ? (
-            <Banner variant="info" title="No progress notification" message={notificationNotice} />
           ) : null}
 
           {showConvert ? <View style={styles.section}>
@@ -1330,15 +1381,11 @@ export function ConversionScreen(): React.JSX.Element {
             />
           ) : null}
 
-          {showConvert && previewJob !== null && state.summary ? (
-            <ConversionSummary
-              sourceName={previewJob.source.name}
-              summary={state.summary}
-              preset={preset}
-            />
-          ) : null}
+          {showConvert ? <Text style={kit.meta}>{preset.label} - {preset.detail}</Text> : null}
 
-          {showConvert && previewJob !== null && state.source && state.summary ? (
+          {showConvert && previewJob !== null && state.source && state.summary && ((preset.kind === 'video' && preset.id !== 'gif') || subtitles.sidecar !== null) ? (
+            <View style={kit.group}><Setting name="subtitles" label="Subtitle options" detail={subtitleTracks.length && subtitleAvailability.available ? "Keep compatible embedded subtitles automatically" : undefined} onPress={() => setSubtitleOpen(!subtitleOpen)} />
+            {subtitleOpen || subtitles.sidecar || subtitleBusy ? (
             <SubtitlePanel
               availability={subtitleAvailability}
               state={subtitles}
@@ -1353,6 +1400,7 @@ export function ConversionScreen(): React.JSX.Element {
               onExtract={handleExtract}
               onSaveSubtitles={handleSaveSubtitles}
             />
+            ) : null}</View>
           ) : null}
 
           {showActivity ? (
@@ -1371,7 +1419,10 @@ export function ConversionScreen(): React.JSX.Element {
                   style={styles.activityRow}
                   accessibilityRole="button"
                   accessibilityLabel={`${job.status === 'complete' ? 'Completed' : job.status === 'failed' ? 'Failed' : 'Cancelled'}: ${job.source.name}`}
-                  onPress={() => job.status === 'complete' ? (setFocusId(job.id), router.push(`/results/${job.id}` as never)) : router.push('/queue' as never)}
+                  onPress={() => {
+                    const record = job.output && history.find(item => outputFileForHistory(item)?.path === job.output?.path);
+                    router.push((record ? '/results/' + record.id : job.status === 'complete' ? '/results' : '/queue') as never);
+                  }}
                 >
                   <Text style={styles.resultTitle}>{job.status === 'complete' ? 'Completed' : job.status === 'failed' ? 'Failed' : 'Cancelled'}</Text>
                   <Text style={styles.caption}>{job.source.name}</Text>
@@ -1388,17 +1439,20 @@ export function ConversionScreen(): React.JSX.Element {
           {showSettings ? (
             <View style={styles.section}>
               <Text style={styles.title} accessibilityRole="header" allowFontScaling>Settings</Text>
-              <View style={styles.activityRow}>
-                <Text style={styles.resultTitle}>Notifications</Text>
-                <Text style={styles.caption}>Permission status: {notificationPermission}</Text>
-                <SecondaryButton label="Open system notification settings" onPress={() => { void Linking.openSettings(); }} />
+              <Text style={styles.sectionLabel}>Notifications</Text>
+              <View style={kit.group}>
+                <Setting name="bell" label="Conversion notifications" detail={notificationPermission} onPress={openNotifications} />
+                <Setting name="settings" label="Open notification settings" onPress={openNotifications} />
               </View>
-              <View style={styles.activityRow}>
-                <Text style={styles.resultTitle}>About Transmute</Text>
-                <Text style={styles.caption}>Version {Constants.expoConfig?.version ?? 'unknown'}</Text>
-                <Text style={styles.caption}>Transmute converts media locally. Conversion history and app-owned output files stay on this device after a restart; nothing is uploaded.</Text>
+              <Text style={styles.sectionLabel}>Results</Text>
+              <View style={kit.group}>
+                <Setting name="folder" label="Manage saved results" detail="Review files and history" onPress={() => router.push('/results' as never)} />
               </View>
-              <SecondaryButton label={privacyOpen ? 'Hide privacy policy' : 'Privacy policy'} onPress={() => setPrivacyOpen(!privacyOpen)} />
+              <Text style={styles.sectionLabel}>About</Text>
+              <View style={kit.group}>
+                <Setting name="info" label="About Transmute" onPress={() => setAboutOpen(!aboutOpen)} />
+                {aboutOpen ? <Text style={[kit.meta,{padding:12}]}>Transmute converts media locally. History and private results remain on this device until removed.</Text> : null}
+                <Setting name="privacy" label={privacyOpen ? 'Hide privacy policy' : 'Privacy policy'} onPress={() => setPrivacyOpen(!privacyOpen)} />
               {privacyOpen ? (
                 <View style={styles.activityRow}>
                   <Text style={styles.resultTitle} accessibilityRole="header">Transmute privacy policy</Text>
@@ -1412,34 +1466,24 @@ export function ConversionScreen(): React.JSX.Element {
                   }} />
                 </View>
               ) : null}
-              <SecondaryButton label="Third-party notices and licenses" onPress={() => router.push('/notices' as never)} />
+                <Setting name="code" label="Open-source licenses" accessibilityLabel="Third-party notices and licenses" onPress={() => router.push('/notices' as never)} />
+                <Setting name="mail" label="Contact support" onPress={() => {
+                  setSupportOpen(true);
+                  void Linking.openURL('mailto:chidozinnam@gmail.com').catch(() => undefined);
+                }} />
+                {supportOpen ? <Text selectable style={kit.meta}>chidozinnam@gmail.com</Text> : null}
+              </View>
+              <View style={{alignItems:'center',paddingVertical:16}}>
+                <View style={kit.horizontal}><BrandMark /><Text style={kit.label}>Transmute</Text></View>
+                <Text style={kit.meta}>Version {Constants.nativeAppVersion ?? Constants.expoConfig?.version ?? 'unknown'}</Text>
+              </View>
             </View>
-          ) : null}
-
-          {showQueue && running !== null ? (
-            <ProgressPanel
-              phaseLabel={`Converting ${positionOf(queue, running.id)} of ${
-                queue.jobs.length
-              } — ${running.source.name}`}
-              percent={running.indeterminate ? null : running.progress}
-              elapsedMs={running.elapsedMs}
-              variant={running.indeterminate ? 'indeterminate' : 'determinate'}
-            />
           ) : null}
 
           {showResults ? (
             <View style={styles.section}>
-              <View style={styles.sectionHeading}>
-                <Text style={styles.sectionLabel} accessibilityRole="header">{detailsId === null ? 'Conversion history' : 'Result details'}</Text>
-                {detailsId === null ? (
-                  <SecondaryButton
-                    label="Clear history and files"
-                    disabled={historyBusy || history.some((record) => record.status === 'converting')}
-                    onPress={() => requestHistoryAction('clear-history')}
-                    destructive
-                  />
-                ) : null}
-              </View>
+              <Text style={styles.title} accessibilityRole="header">{detailsId === null ? 'Your results' : 'Result details'}</Text>
+              {detailsId === null ? <Text style={styles.subtitle}>Saved on this device</Text> : null}
               {detailsId !== null ? <SecondaryButton label="Back to results" onPress={() => router.replace('/results' as never)} /> : null}
               {detailsId === null && history.length === 0 ? (
                 <Text style={styles.caption}>Completed, interrupted, and failed conversions will stay here after Transmute closes.</Text>
@@ -1454,7 +1498,7 @@ export function ConversionScreen(): React.JSX.Element {
                   <Text style={styles.caption}>Source: {focusedHistory.sourceName}</Text>
                   <Text style={styles.caption}>Format: {focusedHistory.operation === 'subtitle-extraction' ? 'Subtitle extraction' : getPreset(focusedHistory.presetId!).label}</Text>
                   {focusedHistory.outputSizeBytes !== null ? <Text style={styles.caption}>Size: {formatBytes(focusedHistory.outputSizeBytes)}</Text> : null}
-                  {focusedHistory.status === 'completed' && finishedOutput !== null && historyFileAvailable !== false ? (
+                  {focusedHistory.status === 'completed' && finishedOutput !== null && historyFileAvailable === true ? (
                     <>
                       {focusedHistory.outputMimeType === 'image/gif' ? (
                         <Image source={{ uri: finishedOutput.path }} resizeMode="contain" accessibilityLabel={`Animated GIF ${finishedOutput.name}`} style={styles.gifPreview} />
@@ -1483,30 +1527,10 @@ export function ConversionScreen(): React.JSX.Element {
                   {shareNotice !== null ? <Text style={styles.caption}>{shareNotice}</Text> : null}
                 </View>
               ) : null}
-              {detailsId === null ? history.map((record) => (
-                <View key={record.id} style={styles.resultRow}>
-                  <Pressable
-                    style={styles.resultName}
-                    onPress={() => router.push(`/results/${record.id}` as never)}
-                    accessibilityRole="button"
-                    accessibilityLabel={`Open ${historyStatusLabel(record.status)} result ${record.outputName ?? record.sourceName}`}
-                  >
-                    <Text style={styles.resultKind}>{record.operation === 'subtitle-extraction' ? 'SUBTITLE' : record.outputMimeType?.startsWith('audio/') ? 'AUDIO' : record.outputMimeType?.startsWith('video/') ? 'VIDEO' : 'CONVERSION'}</Text>
-                    <Text style={styles.resultTitle}>{record.outputName ?? record.sourceName}</Text>
-                    <Text style={styles.caption}>{record.operation === 'subtitle-extraction' ? 'Subtitle extraction' : getPreset(record.presetId!).label} · {historyStatusLabel(record.status)}{record.outputSizeBytes === null ? '' : ` · ${formatBytes(record.outputSizeBytes)}`}</Text>
-                    <Text style={styles.caption}>Source: {record.sourceName}{record.sourceSizeBytes === null ? '' : ` · ${formatBytes(record.sourceSizeBytes)}`}</Text>
-                    {record.status === 'completed' && record.outputRelativePath !== null ? <Text style={styles.caption}>Stored in Transmute</Text> : null}
-                    {record.failureMessage !== null ? <Text style={styles.caption}>{record.failureMessage}</Text> : null}
-                  </Pressable>
-                  {record.status === 'completed' ? <SecondaryButton label={record.operation === 'subtitle-extraction' ? 'Open' : 'Play'} disabled={historyBusy} onPress={() => router.push(`/results/${record.id}` as never)} /> : null}
-                  {record.status === 'completed' ? <SecondaryButton label="Share" disabled={historyBusy} onPress={() => {
-                    const output = outputFileForHistory(record);
-                    if (output) void handleShare(output);
-                  }} /> : null}
-                  {record.status === 'completed' ? <SecondaryButton label="Delete output file" disabled={historyBusy} onPress={() => requestHistoryAction('delete-output', record.id)} destructive /> : null}
-                  <SecondaryButton label="Remove result" disabled={historyBusy || record.status === 'converting'} onPress={() => requestHistoryAction('remove-result', record.id)} destructive />
-                </View>
-              )) : null}
+              {detailsId === null ? history.map(record => renderResult(record)) : null}
+              {detailsId === null && history.length > 0 ? <SecondaryButton label="Clear history and files"
+                disabled={historyBusy || history.some(record => record.status === 'converting')}
+                onPress={() => requestHistoryAction('clear-history')} destructive /> : null}
             </View>
           ) : null}
 
@@ -1530,25 +1554,15 @@ export function ConversionScreen(): React.JSX.Element {
             </View>
           ) : null}
 
-          {showConvert ? <SecondaryButton label="Open-source notices" onPress={() => router.push('/notices' as never)} /> : null}
-
-          {showQueue && batchSummary !== null && running === null ? (
-            <Banner
-              variant={counts.failed > 0 ? 'warning' : counts.cancelled > 0 ? 'info' : 'success'}
-              title="Queue finished"
-              message={batchSummary}
-              {...(counts.failed > 0
-                ? { recovery: 'Tap Try again on a failed row to convert that file once more.' }
-                : {})}
-            />
-          ) : null}
+          {showConvert && convertDisabledReason && queuedCount > 0 ? <Text style={kit.meta}>{convertDisabledReason}</Text> : null}
         </View>
       </ScrollView>
       )}
 
       {/* Without a file there is nothing to convert, so the action bar stays away. */}
-      {showConvert && queue.jobs.length > 0 ? (
+      {showConvert && (queuedCount > 0 || running !== null) ? (
         <View style={styles.actionBar}>
+          <View style={{flexGrow:1,flexBasis:'58%'}}>
           {running !== null ? (
             <SecondaryButton
               label="Cancel all"
@@ -1577,7 +1591,6 @@ export function ConversionScreen(): React.JSX.Element {
                 sidecarBlocksFormat ||
                 (previewJob !== null && state.failure !== null && state.summary === null)
               }
-              disabledReason={convertDisabledReason}
               accessibilityLabel={
                 queuedCount > 1
                   ? `Convert ${queuedCount} videos to ${preset.label}`
@@ -1585,9 +1598,10 @@ export function ConversionScreen(): React.JSX.Element {
               }
             />
           )}
-          {running === null ? (
-            <SecondaryButton label="View Queue" onPress={() => router.push('/queue' as never)} />
-          ) : null}
+          </View>
+          {running === null ? <Pressable style={kit.link} accessibilityRole="button" onPress={() => router.push('/queue' as never)}>
+            <Text style={kit.linkText}>View queue</Text>
+          </Pressable> : null}
         </View>
       ) : null}
       </ScreenLayout>
@@ -1617,91 +1631,7 @@ export function ConversionScreen(): React.JSX.Element {
   );
 }
 
-function HomeDashboard({
-  queue,
-  running,
-  onConvert,
-  onVideo,
-  onAudio,
-  onSubtitles,
-  onActivity,
-  onQueue,
-  onResults,
-}: {
-  readonly queue: QueueState;
-  readonly running: QueueJob | null;
-  readonly onConvert: () => void;
-  readonly onVideo: () => void;
-  readonly onAudio: () => void;
-  readonly onSubtitles: () => void;
-  readonly onActivity: () => void;
-  readonly onQueue: () => void;
-  readonly onResults: () => void;
-}): React.JSX.Element {
-  const recent = queue.jobs.filter((job) => job.status === 'complete' && job.output !== null).slice(-3).reverse();
-  return (
-    <View style={styles.dashboard}>
-      <Entrance delay={0}><View style={styles.homeHeader}>
-        <View style={styles.homeIdentity}>
-          <BrandMark />
-          <Text style={styles.homeWordmark} accessibilityRole="header" allowFontScaling>Transmute</Text>
-        </View>
-        <Pressable onPress={onActivity} accessibilityRole="button" accessibilityLabel="Open notifications and conversion activity" style={({ pressed }) => [styles.bell, pressed && styles.pressed]}>
-          <View accessible={false} style={styles.bellShape}><View style={styles.bellDome} /><View style={styles.bellClapper} /></View>
-        </Pressable>
-      </View></Entrance>
-      <Entrance delay={75}><View style={styles.introCopy}>
-        <Text style={styles.title} accessibilityRole="header" allowFontScaling>Media tools, kept local.</Text>
-        <Text style={styles.subtitle} allowFontScaling>Convert video, extract audio, and work with subtitles on this device. Your files stay on your phone.</Text>
-      </View></Entrance>
-      <Entrance delay={150}><Pressable onPress={onConvert} accessibilityRole="button" accessibilityLabel="Convert files" style={({ pressed }) => [styles.primaryCard, pressed && styles.pressed]}>
-        <Text style={styles.primaryCardTitle}>Convert files</Text>
-        <Text style={styles.primaryCardCopy}>Choose media and set an output format</Text>
-        <Text style={styles.primaryArrow} accessible={false}>→</Text>
-      </Pressable></Entrance>
-      <Entrance delay={225}><View style={styles.section}>
-        <Text style={styles.sectionLabel} accessibilityRole="header">Quick tools</Text>
-        <Shortcut label="Video conversion" detail="Choose a video and output format" icon="▶" onPress={onVideo} />
-        <Shortcut label="Extract audio" detail="Start with MP3 audio output" icon="♫" onPress={onAudio} />
-        <Shortcut label="Subtitle tools" detail="Choose a video to view its subtitle options" icon="CC" onPress={onSubtitles} />
-      </View></Entrance>
-      {running ? (
-        <Pressable onPress={onQueue} accessibilityRole="button" accessibilityLabel="View the active conversion in Queue" style={styles.activityRow}>
-          <Text style={styles.resultKind}>IN PROGRESS</Text>
-          <Text style={styles.resultTitle} numberOfLines={2}>{running.source.name}</Text>
-          <Text style={styles.caption}>{running.indeterminate ? 'Converting…' : `${running.progress}% complete`}</Text>
-        </Pressable>
-      ) : null}
-      <View style={styles.section}>
-        <View style={styles.sectionHeading}>
-          <Text style={styles.sectionLabel} accessibilityRole="header">Recent results</Text>
-          {recent.length > 0 ? <Pressable onPress={onResults} accessibilityRole="button" accessibilityLabel="View all results"><Text style={styles.link}>View all</Text></Pressable> : null}
-        </View>
-        {recent.length === 0 ? (
-          <Text style={styles.caption}>Your saved conversions will appear here.</Text>
-        ) : recent.map((job) => (
-          <Pressable key={job.id} onPress={onResults} accessibilityRole="button" style={styles.recentRow}>
-            <Text style={styles.resultTitle} numberOfLines={1}>{job.output?.name}</Text>
-            <Text style={styles.caption}>Ready to save or share</Text>
-          </Pressable>
-        ))}
-      </View>
-    </View>
-  );
-}
 
-function Shortcut({ label, detail, icon, onPress }: { label: string; detail: string; icon: string; onPress: () => void }): React.JSX.Element {
-  return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={label} style={({ pressed }) => [styles.shortcut, pressed && styles.pressed]}>
-      <Text style={styles.shortcutIcon} accessible={false}>{icon}</Text>
-      <View style={styles.shortcutCopy}>
-        <Text style={styles.resultTitle} allowFontScaling>{label}</Text>
-        <Text style={styles.caption} allowFontScaling>{detail}</Text>
-      </View>
-      <Text style={styles.cardArrow} accessible={false}>›</Text>
-    </Pressable>
-  );
-}
 
 function GifOptionsPanel({
   start, end, width, frameRate, onStart, onEnd, onWidth, onFrameRate, sourceDurationMs,
@@ -1878,24 +1808,21 @@ const styles = StyleSheet.create({
     letterSpacing: 0.7,
   },
   title: {
-    fontSize: type.display.fontSize,
-    lineHeight: type.display.lineHeight,
+    fontSize: 34,
+    lineHeight: 41,
+    fontWeight: '800', letterSpacing: -0.6,
     color: color.textPrimary,
   },
   subtitle: {
-    fontSize: type.body.fontSize,
-    lineHeight: type.body.lineHeight,
+    fontSize: 19,
+    lineHeight: 25,
     color: color.textSecondary,
   },
   section: {
     gap: spacing.sm,
   },
   sectionLabel: {
-    fontSize: type.label.fontSize,
-    lineHeight: type.label.lineHeight,
-    color: color.textSecondary,
-    textTransform: 'uppercase',
-    letterSpacing: 0.5,
+    ...type.title, color:color.textPrimary, fontWeight:'700',
   },
   caption: {
     fontSize: type.caption.fontSize,
@@ -1913,34 +1840,21 @@ const styles = StyleSheet.create({
     color: color.accent,
   },
   actionBar: {
+    flexDirection:'row', flexWrap:'wrap', alignItems:'center',
     gap: spacing.sm,
     paddingVertical: layout.screenPadding,
     borderTopWidth: 1,
     borderTopColor: color.border,
     backgroundColor: color.bg,
   },
-  dashboard: { gap: layout.sectionGap },
-  homeHeader: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
-  homeIdentity: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  homeWordmark: { flexShrink: 1, color: color.textPrimary, fontSize: type.title.fontSize, lineHeight: type.title.lineHeight, fontWeight: '700', letterSpacing: -0.4 },
-  bell: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center', backgroundColor: color.surface, borderWidth: 1, borderColor: color.border },
-  bellShape: { width: 18, height: 21, alignItems: 'center', justifyContent: 'flex-end' },
-  bellDome: { width: 15, height: 15, borderTopLeftRadius: 9, borderTopRightRadius: 9, borderWidth: 2, borderBottomWidth: 0, borderColor: color.textPrimary },
-  bellClapper: { width: 19, height: 3, borderRadius: 2, backgroundColor: color.textPrimary, marginTop: 1 },
+  dashboard: { gap: spacing.lg },
   introCopy: { gap: spacing.sm, paddingTop: spacing.sm },
-  primaryCard: { minHeight: 104, borderRadius: 18, backgroundColor: color.accent, padding: spacing.lg, justifyContent: 'center', gap: spacing.xs, position: 'relative' },
+  primaryCard: { minHeight: 54, borderRadius: 12, backgroundColor: color.accent, alignItems:'center', justifyContent: 'center',padding:10 },
   primaryCardTitle: { color: color.accentInk, fontSize: type.title.fontSize, lineHeight: type.title.lineHeight, fontWeight: '700' },
-  primaryCardCopy: { color: color.accentInk, fontSize: type.body.fontSize, lineHeight: type.body.lineHeight },
-  cardArrow: { color: color.textPrimary, fontSize: 23, lineHeight: 28 },
-  primaryArrow: { color: color.accentInk, fontSize: 23, lineHeight: 28 },
   sectionHeading: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   link: { color: color.accent, fontSize: type.label.fontSize, lineHeight: type.label.lineHeight, textDecorationLine: 'underline' },
-  shortcut: { minHeight: 64, padding: spacing.md, borderRadius: 14, borderWidth: 1, borderColor: color.border, backgroundColor: color.surface, flexDirection: 'row', alignItems: 'center', gap: spacing.md },
-  shortcutIcon: { width: 36, height: 36, textAlign: 'center', textAlignVertical: 'center', color: color.accent, fontSize: 20, lineHeight: 36 },
-  shortcutCopy: { flex: 1, gap: 2 },
   pressed: { opacity: 0.82, transform: [{ scale: 0.985 }] },
   activityRow: { gap: spacing.xs, padding: spacing.md, minHeight: 56, borderWidth: 1, borderColor: color.border, borderRadius: 12, backgroundColor: color.surface },
-  recentRow: { minHeight: 54, justifyContent: 'center', gap: spacing.xs, paddingVertical: spacing.sm, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: color.border },
   introOverlay: { ...StyleSheet.absoluteFill, zIndex: 5, backgroundColor: color.bg, alignItems: 'center', justifyContent: 'center', gap: spacing.md },
   markCanvas: { width: 144, height: 144, position: 'relative' },
   logoFrame: { position: 'absolute', left: 24, top: 39, width: 68, height: 52, borderWidth: 8, borderColor: color.brandMint, borderRadius: 16 },

@@ -1,4 +1,5 @@
 import { Tabs } from 'expo-router';
+import { Icon } from '../../src/ui/components/Design';
 import { Platform, StyleSheet, Text, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -50,7 +51,7 @@ export default function MainTabs() {
               tabBarBadgeStyle: styles.badge,
             } : {}),
             tabBarIcon: ({ color: tint, focused }) => (
-              <Text accessible={false} style={[styles.icon, { color: tint, opacity: focused ? 1 : 0.76 }]}>{icon}</Text>
+              <Icon name={name === 'index' ? 'home' : name} tint={focused ? color.accent : color.textPrimary} size={22} />
             ),
           }}
         />

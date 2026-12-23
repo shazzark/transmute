@@ -14,7 +14,7 @@ const mocks = vi.hoisted(() => ({
   hasActiveMarker: vi.fn(),
   removePartialOutputs: vi.fn(),
   clearActiveMarker: vi.fn(),
-  historyList: vi.fn(async () => []),
+  historyList: vi.fn(async (): Promise<unknown[]> => []),
 }));
 
 vi.mock('react-native', async () => {
@@ -31,10 +31,12 @@ vi.mock('react-native', async () => {
     },
     Image: host('Image'),
     Platform: { OS: 'android' },
+    useWindowDimensions: () => ({ width: 400, fontScale: 1 }),
     Pressable: host('Pressable'),
     ScrollView: host('ScrollView'),
     StyleSheet: { create: (styles: unknown) => styles, hairlineWidth: 1 },
     Text: host('Text'),
+    TextInput: host('TextInput'),
     View: host('View'),
   };
 });
@@ -164,6 +166,23 @@ function button(renderer: TestRenderer.ReactTestRenderer, label: string) {
   return renderer.root.findAll((node) => String(node.type) === 'Pressable' && node.props.accessibilityLabel === label)[0];
 }
 
+it('plays the cold Home intro after an effect restart and never replays it on tab return', async () => {
+  mocks.pathname = '/';
+  mocks.hasActiveMarker.mockResolvedValue(false);
+  mocks.listEncoders.mockResolvedValue([]);
+  mocks.listMuxers.mockResolvedValue([]);
+  const tree = () => <React.StrictMode><ConversionScreen /></React.StrictMode>;
+  let renderer!: TestRenderer.ReactTestRenderer;
+  await act(async () => { renderer = TestRenderer.create(tree()); });
+  expect(renderer.root.findAllByType(IntroOverlay)).toHaveLength(1);
+  for (const path of ['/settings', '/']) {
+    mocks.pathname = path;
+    await act(async () => { renderer.update(tree()); });
+    expect(renderer.root.findAllByType(IntroOverlay)).toHaveLength(0);
+  }
+  act(() => renderer.unmount());
+});
+
 describe('ConversionScreen Convert action', () => {
   it('keeps the opening artwork from blocking Home controls while it animates', () => {
     let introRenderer: TestRenderer.ReactTestRenderer;
@@ -196,8 +215,34 @@ describe('ConversionScreen Convert action', () => {
 
   afterEach(() => { act(() => renderer.unmount()); });
 
+  it('opens a persisted result from Home without requiring an in-memory queue', async () => {
+    mocks.historyList.mockResolvedValueOnce([{
+      id: 'restored', status: 'completed', outputRelativePath: 'restored/audio.mp3',
+      outputName: 'audio.mp3', outputMimeType: 'audio/mpeg', outputSizeBytes: 1024,
+    }]);
+    mocks.pathname = '/';
+    await act(async () => { renderer.update(React.createElement(ConversionScreen)); });
+    const result = renderer.root.findAll(node => String(node.type) === 'Pressable' &&
+      String(node.props.accessibilityLabel).endsWith('result audio.mp3'))[0];
+    expect(result).toBeDefined();
+    await act(async () => { result!.props.onPress(); });
+    expect(mocks.push).toHaveBeenCalledWith('/results/restored');
+  });
+
+  it('selects GIF on Home and leaves the same controller mounted during tab changes', async () => {
+    mocks.pathname = '/';
+    await act(async () => { renderer.update(React.createElement(ConversionScreen)); });
+    await act(async () => { button(renderer, 'Animated GIF')!.props.onPress(); });
+    expect(mocks.push).toHaveBeenCalledWith('/convert');
+    for (const path of ['/queue', '/convert']) {
+      mocks.pathname = path;
+      await act(async () => { renderer.update(React.createElement(ConversionScreen)); });
+    }
+    expect(renderer.root.findAll(node => String(node.type) === 'PresetSelector')[0]?.props.selectedId).toBe('gif');
+  });
+
   it('starts the runner from the visible Convert button and ignores a rapid duplicate tap', async () => {
-    await act(async () => { button(renderer, 'Select videos')?.props.onPress(); });
+    await act(async () => { button(renderer, 'Select one or more videos or audio files to convert')?.props.onPress(); });
     const convert = button(renderer, 'Convert to MP4');
     expect(convert).toBeDefined();
     await act(async () => {

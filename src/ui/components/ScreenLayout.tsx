@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     backgroundColor: color.bg,
-    paddingTop: layout.screenPadding,
+    paddingTop: 4,
     paddingHorizontal: layout.screenPadding,
   },
 });

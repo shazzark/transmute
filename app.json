@@ -7,14 +7,14 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
-    "backgroundColor": "#0E1116",
+    "backgroundColor": "#080F15",
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "dev.transmute.app"
     },
     "android": {
       "package": "dev.transmute.app",
-      "versionCode": 4,
+      "versionCode": 5,
       "allowBackup": false,
       "permissions": [
         "android.permission.FOREGROUND_SERVICE",
@@ -28,7 +28,7 @@
         "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
       ],
       "adaptiveIcon": {
-        "backgroundColor": "#0E1116",
+        "backgroundColor": "#080F15",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -54,10 +54,10 @@
           "image": "./assets/splash.png",
           "imageWidth": 220,
           "resizeMode": "contain",
-          "backgroundColor": "#0E1116",
+          "backgroundColor": "#080F15",
           "dark": {
             "image": "./assets/splash.png",
-            "backgroundColor": "#0E1116"
+            "backgroundColor": "#080F15"
           }
         }
       ],
