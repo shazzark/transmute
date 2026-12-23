@@ -1,6 +1,32 @@
-# Transmute Play readiness ? 23 December 2026
+# Transmute redesign · 23 December 2026
 
-**Code 4 is the current local candidate.** New personal account registration and payment remain incomplete. No Play upload, website deployment or GitHub beta publication. The [Console checklist and proposed Data safety answers](release/PLAY_CONSOLE.md), [listing](release/PLAY_LISTING.md), [policy](PRIVACY.md) and [notices](THIRD_PARTY_NOTICES.md) supersede earlier release plans.
+**Code 5 is a local QA build. No signed Play bundle for this redesign has been accepted.** Code 4 below predates these screens. Do not use its screenshots or binary as evidence for code 5. No upload, push, release or deployment.
+
+## Implementation and automated checks
+
+- Source ea565ed, based on bd4037d. All five approved PNGs reviewed from design/reference/. Home reads persistent Results and opens individual records. Queue retains the bounded FlatList and controller across tab changes. Results opens the existing player, GIF or text preview, with export and management in details. Settings exposes system notification settings, privacy, notices, support and installed version. Convert retains format restrictions and GIF controls. Compatible text tracks are still preserved automatically. No pretend toggle. GIF files can supply previews. Video and audio cards use type icons where no thumbnail is available.
+- Startup had a race. A discarded effect could consume the process-wide intro flag before notification and reduced-motion checks returned. Wait for navigation readiness and consume the flag only on a live launch decision. Preserve animated pieces, timing and destination handling. A Strict Mode regression exercises restart and tab return. This verifies that race, not every possible cause of skipped animation on a phone.
+- TypeScript passed. Vitest passed 450 tests in 36 files, including startup, persistent Home results and GIF selection across tabs. Production Metro notices matched (61 packages, 35 license texts). Source and asset diff checked. To render the icons again, make @resvg/resvg-js 2.6.2 available on NODE_PATH and run node scripts/render-brand.cjs. No new runtime dependency.
+- Expo Android regeneration produced code 5, with unchanged generated signing configuration. Inspected launcher activity and adaptive background, foreground and monochrome resources with aapt. Launcher visibility on the Samsung home screen remains a separate check.
+
+## A13 evidence
+
+Samsung SM-A135F, armeabi-v7a, 1080 × 2408, density 420. Existing dev.transmute.app code 1 matched the project QA certificate SHA-256 `fac61745dc0903786fb9ede62a962b399f7348f0bb6f899b8332667591033b9c`. Both updates used adb install -r. No uninstall or storage reset. Use only for QA. These APKs use release JS with minification of Android bytecode and resource shrinking disabled, and the local debug signing identity. They cannot be uploaded to Play.
+
+1. First code 5 APK SHA-256 `403d5ba8c538ed826348deddb133289db6e9e63fa1035af694cf8270488e107c`. Installation passed. Opened all five tabs on the A13 and compared captures with the references. Existing private Results remained visible. Observed an empty queue, format availability, notifications status and version footer. Warm start succeeded. At 200% Home wrapped Subtitles poorly. Navigation was interrupted during the scale change. Restored the original 0.8 scale.
+2. Corrected code 5 APK SHA-256 `ef4f84c67d95ed41395772ccd74c6ceef07979005f0add0672a3776eef9068ae`, android/app/build/outputs/apk/release/app-release.apk. Package dev.transmute.app, version 0.2.0-beta.1, target 36. Matching signature verified and in-place installation passed. Changes address font sizes, Settings chevrons, responsive shortcut widths and compact Results actions.
+
+## Acceptance still required
+
+The A13 was in concurrent use and focus left Transmute. Stop automated touches outside the app. Repeat the corrected screenshots and 200% flow with a dedicated idle window. Check launcher appearance, cold versus warm and deep-link launches, animation and reduced motion, safe areas, scrolling, touch targets, disposable conversion, queue state and cancellation, playback, Save, Share, subtitle and GIF tools, settings, error and missing-file handling. Never use personal Results for destructive tests. Physical ARM64 remains pending.
+
+After device acceptance run scripts/build-android.ps1 -PlayBundle -SkipPrebuild with local secure entry and existing upload key. Validate signature, package, code, permissions, ARMv7 and ARM64 libraries, 16 KB alignment and hashes. Refresh matching store and source distribution materials. Keep publication pending. Original code 4 bundle backed up outside Git.
+
+---
+
+## Historical Play readiness ? 23 December 2026
+
+**Code 4 checkpoint.** New personal account registration and payment remain incomplete. No Play upload, website deployment or GitHub beta publication. The [Console checklist and proposed Data safety answers](release/PLAY_CONSOLE.md), [listing](release/PLAY_LISTING.md), [policy](PRIVACY.md) and [notices](THIRD_PARTY_NOTICES.md) supersede earlier release plans.
 
 ## Verified build
 
