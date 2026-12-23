@@ -83,19 +83,10 @@ fontconfig 2.18.3, libass 0.17.5 and mbedTLS 3.6.7. zlib is provided by Android.
 
 ## Rebuilding and relinking a modified FFmpeg
 
-The route, in order. **Not yet executed in this project** â€” it is recorded as the documented
-method and is validated the first time a modified build is actually needed:
+Android route for code 4, reviewed against upstream scripts. A modified build has not been tested.
 
-1. Clone <https://github.com/munimtechnologies/munim-ffmpeg> at the tag matching the installed
-   version, and set `FFMPEG_VERSION`, `ANDROID_NDK`, and `ANDROID_API`.
-2. Patch FFmpeg's source as you wish (or leave `fetch-source.sh` pointing at your own tree), then
-   run `scripts/ffmpeg/build-all.sh`. Outputs land in `$FFMPEG_WORKSPACE/out/android-<abi>`.
-3. Run `scripts/ffmpeg/package.sh` to place the rebuilt `libmunimffmpeg.so` into the package's
-   `android/src/main/jniLibs/<abi>/`.
-4. Make that replacement survive `npm install`: either apply it as a patch (`patch-package`) or
-   copy the rebuilt `.so` for your ABI into the app through a small config plugin, so
-   `npx expo prebuild` preserves it.
-5. `npx expo prebuild --clean --platform android`, then `npx expo run:android --device <adb serial>`.
-
-Steps 4 and 5 use the same packaging route the app uses for its own native code. A rebuilt library
-is not a supported configuration, and Transmute offers no support for it.
+1. In the extracted distribution run `sha256sum -c NATIVE_SOURCES.sha256`. Unzip munim-ffmpeg-v0.9.2-source.zip and enter its project directory on a Unix build host with the upstream toolchain. Use a fresh absolute FFMPEG_WORKSPACE. Export ANDROID_NDK pointing to NDK 27.1.12297006, ANDROID_API=24 and FFMPEG_VERSION=9.0.2.
+2. Copy native-sources/ffmpeg-9.0.2.tar.xz into the workspace and the other archives into its deps directory. Run `bash scripts/ffmpeg/fetch-source.sh`. Modify the extracted sources as desired. Check the wrapper's fftools patches if changing entry points.
+3. Run `bash scripts/ffmpeg/build-android.sh arm64-v8a` and repeat for armeabi-v7a. These scripts compile and link the tools and codecs into the wrapper.
+4. In a separate checkout of the matching Transmute commit run `npm ci` first. For each ABI copy `$FFMPEG_WORKSPACE/out/android-$abi/lib/libmunimffmpeg.so` over `node_modules/munim-ffmpeg/android/src/main/jniLibs/$abi/libmunimffmpeg.so`. Repeat after any dependency reinstall.
+5. Run `npx expo prebuild --platform android --no-install` and build with your own test key (e.g. android/gradlew assembleDebug from android using ./gradlew). Verify the replaced libraries in the APK and run with Metro on a disposable device. Never remove a user's installation to resolve a signature conflict.

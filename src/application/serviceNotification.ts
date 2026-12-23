@@ -23,7 +23,7 @@ export interface ForegroundPorts {
   hide(): Promise<void>;
   /** Subscribes to the notification's Cancel action; resolves to the unsubscribe. */
   onCancel(listener: () => void): () => void;
-  /** Subscribes to Android stopping a timed-out dataSync service. */
+  /** Subscribes to Android stopping a timed-out foreground service. */
   onTimeout(listener: () => void): () => void;
 }
 

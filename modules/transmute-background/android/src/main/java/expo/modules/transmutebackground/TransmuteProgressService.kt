@@ -57,7 +57,7 @@ class TransmuteProgressService : Service() {
     return START_NOT_STICKY
   }
 
-  /** Android 15+ grants dataSync work six background hours, then requires a prompt stop. */
+  /** Android 15+ requires a prompt stop when the background processing budget expires. */
   override fun onTimeout(startId: Int, fgsType: Int) {
     sendBroadcast(Intent(ACTION_TIMEOUT_EVENT).setPackage(packageName))
     stopForegroundCompat()
@@ -69,7 +69,8 @@ class TransmuteProgressService : Service() {
       startForeground(
         NOTIFICATION_ID,
         notification,
-        ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
+        if (Build.VERSION.SDK_INT >= 35) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING
+        else ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC,
       )
     } else {
       startForeground(NOTIFICATION_ID, notification)

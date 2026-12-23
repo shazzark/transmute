@@ -4,6 +4,12 @@ Transmute's own source code is licensed under the MIT License (see `LICENSE`). T
 contains native code built from third-party projects, which keep their own licences. This file
 records what ships, under which terms, and how to obtain and relink the components.
 
+## Play code 4
+
+Both ARM builds use munim-ffmpeg 0.9.2. See release/NATIVE_SOURCE_BUNDLE.md and scripts/ffmpeg-build.md for source and replacement instructions. You may modify the LGPL components and reverse engineer the combined work to debug those modifications. Keep these rights intact when distributing copies. The source package includes the wrapper build scripts and dependencies. The corresponding app source is available at https://github.com/shazzark/transmute. See release/ANDROID_RUNTIME.tsv for the Gradle inventory and src/content/metroNotices.json for additional offline notices. In the source package these files are at the top level.
+
+## Earlier ARMv7 beta
+
 **Status (2026-11-19):** all identified native license texts, including giflib 5.2.1 `COPYING`, are bundled under `LICENSES/` and displayed offline from Settings. The GIFLIB file matches the extracted file from Debian's 444187-byte versioned source archive (SHA-256 `31da5562f44c5f15d63340a09a4fd62b48c45620cd302f77a6d9acf0077879bd`); the COPYING SHA-256 is `0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e`. The ARMv7 native library matches the `munim-ffmpeg@0.9.2` archive SHA-256 pinned
 in its package manifest. That archive's build-info lists exact dependency versions, and the
 upstream `v0.9.2` build script at commit `82c828fcd51bbda0f5752da78a714ee9c7e0cde6` pins the

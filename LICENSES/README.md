@@ -53,3 +53,7 @@ The upstream v0.9.2 release's `build-info.txt` has a stale 0.8.0 version header.
 versions and configure command agree with the v0.9.2 build script and its binaries archive
 checksum matches the package's pinned SHA-256; preserve this provenance note in any distribution.
 
+
+## Play notices
+
+Run node scripts/metro-notices.cjs --check with the production Android Metro map after building. The generated JSON combines runtime packages and android/ supplements. Additional upstream texts come from BoltsFramework/Bolts-Android 1.4.0, google/brotli v0.6.0, facebook/hermes, facebook/infer, facebook/yoga, expo/kolibri, expo/pika and protocolbuffers/protobuf. Untagged project texts and the React Navigation fallback are project-level references. Check them against resolved releases on upgrade. Android dependency metadata is an inventory, not permission to redistribute standalone Google SDK artifacts.

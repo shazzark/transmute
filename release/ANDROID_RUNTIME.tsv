@@ -1,0 +1,222 @@
+Dependency	License or terms	Reference
+androidx.activity:activity-ktx:1.11.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/activity/activity-ktx/1.11.0/activity-ktx-1.11.0.pom
+androidx.activity:activity:1.11.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/activity/activity/1.11.0/activity-1.11.0.pom
+androidx.annotation:annotation-experimental:1.4.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-experimental/1.4.1/annotation-experimental-1.4.1.pom
+androidx.annotation:annotation-jvm:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/annotation/annotation-jvm/1.9.1/annotation-jvm-1.9.1.pom
+androidx.annotation:annotation:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/annotation/annotation/1.9.1/annotation-1.9.1.pom
+androidx.appcompat:appcompat-resources:1.7.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/appcompat/appcompat-resources/1.7.1/appcompat-resources-1.7.1.pom
+androidx.appcompat:appcompat:1.7.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/appcompat/appcompat/1.7.1/appcompat-1.7.1.pom
+androidx.arch.core:core-common:2.2.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/arch/core/core-common/2.2.0/core-common-2.2.0.pom
+androidx.arch.core:core-runtime:2.2.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/arch/core/core-runtime/2.2.0/core-runtime-2.2.0.pom
+androidx.autofill:autofill:1.3.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/autofill/autofill/1.3.0/autofill-1.3.0.pom
+androidx.cardview:cardview:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/cardview/cardview/1.0.0/cardview-1.0.0.pom
+androidx.collection:collection-jvm:1.4.4	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/collection/collection-jvm/1.4.4/collection-jvm-1.4.4.pom
+androidx.collection:collection-ktx:1.4.4	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/collection/collection-ktx/1.4.4/collection-ktx-1.4.4.pom
+androidx.collection:collection:1.4.4	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/collection/collection/1.4.4/collection-1.4.4.pom
+androidx.concurrent:concurrent-futures:1.1.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/concurrent/concurrent-futures/1.1.0/concurrent-futures-1.1.0.pom
+androidx.constraintlayout:constraintlayout-core:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/constraintlayout/constraintlayout-core/1.0.0/constraintlayout-core-1.0.0.pom
+androidx.constraintlayout:constraintlayout:2.1.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/constraintlayout/constraintlayout/2.1.0/constraintlayout-2.1.0.pom
+androidx.coordinatorlayout:coordinatorlayout:1.2.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/coordinatorlayout/coordinatorlayout/1.2.0/coordinatorlayout-1.2.0.pom
+androidx.core:core-ktx:1.18.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/core/core-ktx/1.18.0/core-ktx-1.18.0.pom
+androidx.core:core-splashscreen:1.2.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/core/core-splashscreen/1.2.0/core-splashscreen-1.2.0.pom
+androidx.core:core-viewtree:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/core/core-viewtree/1.0.0/core-viewtree-1.0.0.pom
+androidx.core:core:1.18.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/core/core/1.18.0/core-1.18.0.pom
+androidx.cursoradapter:cursoradapter:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/cursoradapter/cursoradapter/1.0.0/cursoradapter-1.0.0.pom
+androidx.customview:customview-poolingcontainer:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/customview/customview-poolingcontainer/1.0.0/customview-poolingcontainer-1.0.0.pom
+androidx.customview:customview:1.1.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/customview/customview/1.1.0/customview-1.1.0.pom
+androidx.databinding:viewbinding:9.2.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/databinding/viewbinding/9.2.1/viewbinding-9.2.1.pom
+androidx.datastore:datastore-android:1.1.7	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-android/1.1.7/datastore-android-1.1.7.pom
+androidx.datastore:datastore-core-android:1.1.7	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-android/1.1.7/datastore-core-android-1.1.7.pom
+androidx.datastore:datastore-core-okio-jvm:1.1.7	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio-jvm/1.1.7/datastore-core-okio-jvm-1.1.7.pom
+androidx.datastore:datastore-core-okio:1.1.7	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core-okio/1.1.7/datastore-core-okio-1.1.7.pom
+androidx.datastore:datastore-core:1.1.7	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-core/1.1.7/datastore-core-1.1.7.pom
+androidx.datastore:datastore-preferences-android:1.1.7	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-android/1.1.7/datastore-preferences-android-1.1.7.pom
+androidx.datastore:datastore-preferences-core-android:1.1.7	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core-android/1.1.7/datastore-preferences-core-android-1.1.7.pom
+androidx.datastore:datastore-preferences-core:1.1.7	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-core/1.1.7/datastore-preferences-core-1.1.7.pom
+androidx.datastore:datastore-preferences-external-protobuf:1.1.7	BSD-3-Clause	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-external-protobuf/1.1.7/datastore-preferences-external-protobuf-1.1.7.pom
+androidx.datastore:datastore-preferences-proto:1.1.7	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences-proto/1.1.7/datastore-preferences-proto-1.1.7.pom
+androidx.datastore:datastore-preferences:1.1.7	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore-preferences/1.1.7/datastore-preferences-1.1.7.pom
+androidx.datastore:datastore:1.1.7	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/datastore/datastore/1.1.7/datastore-1.1.7.pom
+androidx.documentfile:documentfile:1.1.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/documentfile/documentfile/1.1.0/documentfile-1.1.0.pom
+androidx.drawerlayout:drawerlayout:1.1.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/drawerlayout/drawerlayout/1.1.1/drawerlayout-1.1.1.pom
+androidx.dynamicanimation:dynamicanimation:1.1.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/dynamicanimation/dynamicanimation/1.1.0/dynamicanimation-1.1.0.pom
+androidx.emoji2:emoji2-views-helper:1.3.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/emoji2/emoji2-views-helper/1.3.0/emoji2-views-helper-1.3.0.pom
+androidx.emoji2:emoji2:1.3.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/emoji2/emoji2/1.3.0/emoji2-1.3.0.pom
+androidx.exifinterface:exifinterface:1.4.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/exifinterface/exifinterface/1.4.1/exifinterface-1.4.1.pom
+androidx.fragment:fragment-ktx:1.8.9	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/fragment/fragment-ktx/1.8.9/fragment-ktx-1.8.9.pom
+androidx.fragment:fragment:1.8.9	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/fragment/fragment/1.8.9/fragment-1.8.9.pom
+androidx.graphics:graphics-shapes-android:1.0.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-shapes-android/1.0.1/graphics-shapes-android-1.0.1.pom
+androidx.graphics:graphics-shapes:1.0.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/graphics/graphics-shapes/1.0.1/graphics-shapes-1.0.1.pom
+androidx.interpolator:interpolator:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/interpolator/interpolator/1.0.0/interpolator-1.0.0.pom
+androidx.legacy:legacy-support-core-utils:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/legacy/legacy-support-core-utils/1.0.0/legacy-support-core-utils-1.0.0.pom
+androidx.lifecycle:lifecycle-common-java8:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common-java8/2.9.3/lifecycle-common-java8-2.9.3.pom
+androidx.lifecycle:lifecycle-common-jvm:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common-jvm/2.9.3/lifecycle-common-jvm-2.9.3.pom
+androidx.lifecycle:lifecycle-common:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-common/2.9.3/lifecycle-common-2.9.3.pom
+androidx.lifecycle:lifecycle-livedata-core-ktx:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata-core-ktx/2.9.3/lifecycle-livedata-core-ktx-2.9.3.pom
+androidx.lifecycle:lifecycle-livedata-core:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata-core/2.9.3/lifecycle-livedata-core-2.9.3.pom
+androidx.lifecycle:lifecycle-livedata:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-livedata/2.9.3/lifecycle-livedata-2.9.3.pom
+androidx.lifecycle:lifecycle-process:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-process/2.9.3/lifecycle-process-2.9.3.pom
+androidx.lifecycle:lifecycle-runtime-android:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-android/2.9.3/lifecycle-runtime-android-2.9.3.pom
+androidx.lifecycle:lifecycle-runtime-ktx-android:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-ktx-android/2.9.3/lifecycle-runtime-ktx-android-2.9.3.pom
+androidx.lifecycle:lifecycle-runtime-ktx:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime-ktx/2.9.3/lifecycle-runtime-ktx-2.9.3.pom
+androidx.lifecycle:lifecycle-runtime:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-runtime/2.9.3/lifecycle-runtime-2.9.3.pom
+androidx.lifecycle:lifecycle-viewmodel-android:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-android/2.9.3/lifecycle-viewmodel-android-2.9.3.pom
+androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-ktx/2.9.3/lifecycle-viewmodel-ktx-2.9.3.pom
+androidx.lifecycle:lifecycle-viewmodel-savedstate-android:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-savedstate-android/2.9.3/lifecycle-viewmodel-savedstate-android-2.9.3.pom
+androidx.lifecycle:lifecycle-viewmodel-savedstate:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel-savedstate/2.9.3/lifecycle-viewmodel-savedstate-2.9.3.pom
+androidx.lifecycle:lifecycle-viewmodel:2.9.3	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/lifecycle/lifecycle-viewmodel/2.9.3/lifecycle-viewmodel-2.9.3.pom
+androidx.loader:loader:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/loader/loader/1.0.0/loader-1.0.0.pom
+androidx.localbroadcastmanager:localbroadcastmanager:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/localbroadcastmanager/localbroadcastmanager/1.0.0/localbroadcastmanager-1.0.0.pom
+androidx.media3:media3-common:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-common/1.9.1/media3-common-1.9.1.pom
+androidx.media3:media3-container:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-container/1.9.1/media3-container-1.9.1.pom
+androidx.media3:media3-database:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-database/1.9.1/media3-database-1.9.1.pom
+androidx.media3:media3-datasource-okhttp:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-datasource-okhttp/1.9.1/media3-datasource-okhttp-1.9.1.pom
+androidx.media3:media3-datasource:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-datasource/1.9.1/media3-datasource-1.9.1.pom
+androidx.media3:media3-decoder:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-decoder/1.9.1/media3-decoder-1.9.1.pom
+androidx.media3:media3-exoplayer-dash:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-exoplayer-dash/1.9.1/media3-exoplayer-dash-1.9.1.pom
+androidx.media3:media3-exoplayer-hls:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-exoplayer-hls/1.9.1/media3-exoplayer-hls-1.9.1.pom
+androidx.media3:media3-exoplayer:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-exoplayer/1.9.1/media3-exoplayer-1.9.1.pom
+androidx.media3:media3-extractor:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-extractor/1.9.1/media3-extractor-1.9.1.pom
+androidx.media3:media3-session:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-session/1.9.1/media3-session-1.9.1.pom
+androidx.media3:media3-ui:1.9.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media3/media3-ui/1.9.1/media3-ui-1.9.1.pom
+androidx.media:media:1.7.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/media/media/1.7.0/media-1.7.0.pom
+androidx.print:print:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/print/print/1.0.0/print-1.0.0.pom
+androidx.profileinstaller:profileinstaller:1.4.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/profileinstaller/profileinstaller/1.4.0/profileinstaller-1.4.0.pom
+androidx.recyclerview:recyclerview:1.3.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/recyclerview/recyclerview/1.3.0/recyclerview-1.3.0.pom
+androidx.resourceinspection:resourceinspection-annotation:1.0.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/resourceinspection/resourceinspection-annotation/1.0.1/resourceinspection-annotation-1.0.1.pom
+androidx.savedstate:savedstate-android:1.3.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-android/1.3.1/savedstate-android-1.3.1.pom
+androidx.savedstate:savedstate-ktx:1.3.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate-ktx/1.3.1/savedstate-ktx-1.3.1.pom
+androidx.savedstate:savedstate:1.3.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/savedstate/savedstate/1.3.1/savedstate-1.3.1.pom
+androidx.startup:startup-runtime:1.1.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/startup/startup-runtime/1.1.1/startup-runtime-1.1.1.pom
+androidx.swiperefreshlayout:swiperefreshlayout:1.1.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/swiperefreshlayout/swiperefreshlayout/1.1.0/swiperefreshlayout-1.1.0.pom
+androidx.tracing:tracing-ktx:1.2.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/tracing/tracing-ktx/1.2.0/tracing-ktx-1.2.0.pom
+androidx.tracing:tracing:1.2.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/tracing/tracing/1.2.0/tracing-1.2.0.pom
+androidx.transition:transition-ktx:1.7.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/transition/transition-ktx/1.7.0/transition-ktx-1.7.0.pom
+androidx.transition:transition:1.7.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/transition/transition/1.7.0/transition-1.7.0.pom
+androidx.vectordrawable:vectordrawable-animated:1.1.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/vectordrawable/vectordrawable-animated/1.1.0/vectordrawable-animated-1.1.0.pom
+androidx.vectordrawable:vectordrawable:1.1.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/vectordrawable/vectordrawable/1.1.0/vectordrawable-1.1.0.pom
+androidx.versionedparcelable:versionedparcelable:1.1.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/versionedparcelable/versionedparcelable/1.1.1/versionedparcelable-1.1.1.pom
+androidx.viewpager2:viewpager2:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/viewpager2/viewpager2/1.0.0/viewpager2-1.0.0.pom
+androidx.viewpager:viewpager:1.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/viewpager/viewpager/1.0.0/viewpager-1.0.0.pom
+androidx.window:window-core-android:1.5.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/window/window-core-android/1.5.1/window-core-android-1.5.1.pom
+androidx.window:window-core:1.5.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/window/window-core/1.5.1/window-core-1.5.1.pom
+androidx.window:window:1.5.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/androidx/window/window/1.5.1/window-1.5.1.pom
+com.android.installreferrer:installreferrer:2.2	Android Software Development Kit License	https://dl.google.com/dl/android/maven2/com/android/installreferrer/installreferrer/2.2/installreferrer-2.2.pom
+com.facebook.fbjni:fbjni:0.7.0	APACHE-2	https://repo.maven.apache.org/maven2/com/facebook/fbjni/fbjni/0.7.0/fbjni-0.7.0.pom
+com.facebook.fresco:animated-base:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/animated-base/3.7.0/animated-base-3.7.0.pom
+com.facebook.fresco:animated-drawable:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/animated-drawable/3.7.0/animated-drawable-3.7.0.pom
+com.facebook.fresco:animated-gif-lite:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/animated-gif-lite/3.7.0/animated-gif-lite-3.7.0.pom
+com.facebook.fresco:animated-gif:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/animated-gif/3.7.0/animated-gif-3.7.0.pom
+com.facebook.fresco:drawee:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/drawee/3.7.0/drawee-3.7.0.pom
+com.facebook.fresco:fbcore:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/fbcore/3.7.0/fbcore-3.7.0.pom
+com.facebook.fresco:fresco:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/fresco/3.7.0/fresco-3.7.0.pom
+com.facebook.fresco:imagepipeline-base:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/imagepipeline-base/3.7.0/imagepipeline-base-3.7.0.pom
+com.facebook.fresco:imagepipeline-native:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/imagepipeline-native/3.7.0/imagepipeline-native-3.7.0.pom
+com.facebook.fresco:imagepipeline-okhttp3:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/imagepipeline-okhttp3/3.7.0/imagepipeline-okhttp3-3.7.0.pom
+com.facebook.fresco:imagepipeline:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/imagepipeline/3.7.0/imagepipeline-3.7.0.pom
+com.facebook.fresco:memory-type-ashmem:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/memory-type-ashmem/3.7.0/memory-type-ashmem-3.7.0.pom
+com.facebook.fresco:memory-type-java:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/memory-type-java/3.7.0/memory-type-java-3.7.0.pom
+com.facebook.fresco:memory-type-native:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/memory-type-native/3.7.0/memory-type-native-3.7.0.pom
+com.facebook.fresco:middleware:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/middleware/3.7.0/middleware-3.7.0.pom
+com.facebook.fresco:nativeimagefilters:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/nativeimagefilters/3.7.0/nativeimagefilters-3.7.0.pom
+com.facebook.fresco:nativeimagetranscoder:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/nativeimagetranscoder/3.7.0/nativeimagetranscoder-3.7.0.pom
+com.facebook.fresco:soloader:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/soloader/3.7.0/soloader-3.7.0.pom
+com.facebook.fresco:ui-common:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/ui-common/3.7.0/ui-common-3.7.0.pom
+com.facebook.fresco:ui-core:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/ui-core/3.7.0/ui-core-3.7.0.pom
+com.facebook.fresco:urimod:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/urimod/3.7.0/urimod-3.7.0.pom
+com.facebook.fresco:vito-core-common-impl:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/vito-core-common-impl/3.7.0/vito-core-common-impl-3.7.0.pom
+com.facebook.fresco:vito-core-impl:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/vito-core-impl/3.7.0/vito-core-impl-3.7.0.pom
+com.facebook.fresco:vito-core-java-impl:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/vito-core-java-impl/3.7.0/vito-core-java-impl-3.7.0.pom
+com.facebook.fresco:vito-core:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/vito-core/3.7.0/vito-core-3.7.0.pom
+com.facebook.fresco:vito-drawee-support:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/vito-drawee-support/3.7.0/vito-drawee-support-3.7.0.pom
+com.facebook.fresco:vito-options:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/vito-options/3.7.0/vito-options-3.7.0.pom
+com.facebook.fresco:vito-provider:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/vito-provider/3.7.0/vito-provider-3.7.0.pom
+com.facebook.fresco:vito-renderer:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/vito-renderer/3.7.0/vito-renderer-3.7.0.pom
+com.facebook.fresco:vito-source:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/vito-source/3.7.0/vito-source-3.7.0.pom
+com.facebook.fresco:webpsupport:3.7.0	MIT	https://repo.maven.apache.org/maven2/com/facebook/fresco/webpsupport/3.7.0/webpsupport-3.7.0.pom
+com.facebook.hermes:hermes-android:260318099.0.4	MIT	https://github.com/facebook/hermes
+com.facebook.infer.annotation:infer-annotation:0.18.0	MIT license	https://repo.maven.apache.org/maven2/com/facebook/infer/annotation/infer-annotation/0.18.0/infer-annotation-0.18.0.pom
+com.facebook.react:react-android:0.88.0	MIT License	https://repo.maven.apache.org/maven2/com/facebook/react/react-android/0.88.0/react-android-0.88.0.pom
+com.facebook.soloader:annotation:0.12.1	Apache-2	https://repo.maven.apache.org/maven2/com/facebook/soloader/annotation/0.12.1/annotation-0.12.1.pom
+com.facebook.soloader:nativeloader:0.12.1	Apache-2	https://repo.maven.apache.org/maven2/com/facebook/soloader/nativeloader/0.12.1/nativeloader-0.12.1.pom
+com.facebook.soloader:soloader:0.12.1	Apache-2	https://repo.maven.apache.org/maven2/com/facebook/soloader/soloader/0.12.1/soloader-0.12.1.pom
+com.facebook.yoga:proguard-annotations:1.19.0	MIT License	https://repo.maven.apache.org/maven2/com/facebook/yoga/proguard-annotations/1.19.0/proguard-annotations-1.19.0.pom
+com.google.android.datatransport:transport-api:3.1.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-api/3.1.0/transport-api-3.1.0.pom
+com.google.android.datatransport:transport-backend-cct:3.1.9	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-backend-cct/3.1.9/transport-backend-cct-3.1.9.pom
+com.google.android.datatransport:transport-runtime:3.1.9	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/android/datatransport/transport-runtime/3.1.9/transport-runtime-3.1.9.pom
+com.google.android.gms:play-services-base:18.1.0	Android Software Development Kit License	https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-base/18.1.0/play-services-base-18.1.0.pom
+com.google.android.gms:play-services-basement:18.3.0	Android Software Development Kit License	https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-basement/18.3.0/play-services-basement-18.3.0.pom
+com.google.android.gms:play-services-cloud-messaging:17.2.0	Android Software Development Kit License	https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-cloud-messaging/17.2.0/play-services-cloud-messaging-17.2.0.pom
+com.google.android.gms:play-services-stats:17.0.2	Android Software Development Kit License	https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-stats/17.0.2/play-services-stats-17.0.2.pom
+com.google.android.gms:play-services-tasks:18.1.0	Android Software Development Kit License	https://dl.google.com/dl/android/maven2/com/google/android/gms/play-services-tasks/18.1.0/play-services-tasks-18.1.0.pom
+com.google.android.material:material:1.13.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/android/material/material/1.13.0/material-1.13.0.pom
+com.google.code.findbugs:jsr305:3.0.2	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.pom
+com.google.code.gson:gson:2.8.6	Apache-2.0 (project)	https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.8.6/gson-2.8.6.pom
+com.google.errorprone:error_prone_annotations:2.26.0	Apache 2.0	https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.26.0/error_prone_annotations-2.26.0.pom
+com.google.firebase:firebase-annotations:17.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-annotations/17.0.0/firebase-annotations-17.0.0.pom
+com.google.firebase:firebase-common:22.0.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-common/22.0.1/firebase-common-22.0.1.pom
+com.google.firebase:firebase-components:19.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-components/19.0.0/firebase-components-19.0.0.pom
+com.google.firebase:firebase-datatransport:18.2.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-datatransport/18.2.0/firebase-datatransport-18.2.0.pom
+com.google.firebase:firebase-encoders-json:18.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders-json/18.0.0/firebase-encoders-json-18.0.0.pom
+com.google.firebase:firebase-encoders-proto:16.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders-proto/16.0.0/firebase-encoders-proto-16.0.0.pom
+com.google.firebase:firebase-encoders:17.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-encoders/17.0.0/firebase-encoders-17.0.0.pom
+com.google.firebase:firebase-iid-interop:17.1.0	Android Software Development Kit License	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-iid-interop/17.1.0/firebase-iid-interop-17.1.0.pom
+com.google.firebase:firebase-installations-interop:17.1.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-installations-interop/17.1.1/firebase-installations-interop-17.1.1.pom
+com.google.firebase:firebase-installations:18.0.0	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-installations/18.0.0/firebase-installations-18.0.0.pom
+com.google.firebase:firebase-measurement-connector:19.0.0	Android Software Development Kit License	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-measurement-connector/19.0.0/firebase-measurement-connector-19.0.0.pom
+com.google.firebase:firebase-messaging:25.0.1	The Apache Software License, Version 2.0	https://dl.google.com/dl/android/maven2/com/google/firebase/firebase-messaging/25.0.1/firebase-messaging-25.0.1.pom
+com.google.guava:failureaccess:1.0.2	Apache-2.0 (project)	https://repo.maven.apache.org/maven2/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.pom
+com.google.guava:guava:33.3.1-android	Apache-2.0 (project)	https://repo.maven.apache.org/maven2/com/google/guava/guava/33.3.1-android/guava-33.3.1-android.pom
+com.google.guava:listenablefuture:9999.0-empty-to-avoid-conflict-with-guava	Apache-2.0 (project)	https://repo.maven.apache.org/maven2/com/google/guava/listenablefuture/9999.0-empty-to-avoid-conflict-with-guava/listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.pom
+com.parse.bolts:bolts-tasks:1.4.0	BSD License	https://repo.maven.apache.org/maven2/com/parse/bolts/bolts-tasks/1.4.0/bolts-tasks-1.4.0.pom
+com.squareup.okhttp3:okhttp-urlconnection:4.9.2	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp-urlconnection/4.9.2/okhttp-urlconnection-4.9.2.pom
+com.squareup.okhttp3:okhttp:4.12.0	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/com/squareup/okhttp3/okhttp/4.12.0/okhttp-4.12.0.pom
+com.squareup.okio:okio-jvm:3.16.0	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/com/squareup/okio/okio-jvm/3.16.0/okio-jvm-3.16.0.pom
+com.squareup.okio:okio:3.16.0	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/com/squareup/okio/okio/3.16.0/okio-3.16.0.pom
+com.squareup.zstd:zstd-kmp-android:0.4.0	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/com/squareup/zstd/zstd-kmp-android/0.4.0/zstd-kmp-android-0.4.0.pom
+com.squareup.zstd:zstd-kmp-okio-android:0.4.0	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/com/squareup/zstd/zstd-kmp-okio-android/0.4.0/zstd-kmp-okio-android-0.4.0.pom
+com.squareup.zstd:zstd-kmp-okio:0.4.0	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/com/squareup/zstd/zstd-kmp-okio/0.4.0/zstd-kmp-okio-0.4.0.pom
+com.squareup.zstd:zstd-kmp:0.4.0	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/com/squareup/zstd/zstd-kmp/0.4.0/zstd-kmp-0.4.0.pom
+commons-codec:commons-codec:1.10	Apache-2.0 (project)	https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.10/commons-codec-1.10.pom
+commons-io:commons-io:2.6	Apache-2.0 (project)	https://repo.maven.apache.org/maven2/commons-io/commons-io/2.6/commons-io-2.6.pom
+expo.modules.asset:expo.modules.asset:58.0.18	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+expo.modules.router:expo.modules.router:58.0.28	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.application:58.1.2	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.documentpicker:58.0.4	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.filesystem:58.0.11	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.font:58.0.10	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.keepawake:58.0.3	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.linking:58.0.15	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.medialibrary:58.0.12	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.notifications:58.1.7	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.sharing:58.0.21	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.splashscreen:58.0.12	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.sqlite:58.0.14	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.statusbar:58.0.4	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.systemui:58.0.6	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+host.exp.exponent:expo.modules.video:58.0.13	MIT (Expo workspace)	https://github.com/expo/expo/tree/sdk-58/packages
+io.github.expo.kolibri:kolibri-android:0.2.3	The MIT License	https://repo.maven.apache.org/maven2/io/github/expo/kolibri/kolibri-android/0.2.3/kolibri-android-0.2.3.pom
+io.github.expo.kolibri:runtime:0.2.3	The MIT License	https://repo.maven.apache.org/maven2/io/github/expo/kolibri/runtime/0.2.3/runtime-0.2.3.pom
+io.github.expo.pika:pika-api:1.1.0	The MIT License	https://repo.maven.apache.org/maven2/io/github/expo/pika/pika-api/1.1.0/pika-api-1.1.0.pom
+io.github.expo:expo-modules-v2-react:0.2.5	The MIT License	https://repo.maven.apache.org/maven2/io/github/expo/expo-modules-v2-react/0.2.5/expo-modules-v2-react-0.2.5.pom
+javax.inject:javax.inject:1	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/javax/inject/javax.inject/1/javax.inject-1.pom
+me.leolin:ShortcutBadger:1.1.22	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/me/leolin/ShortcutBadger/1.1.22/ShortcutBadger-1.1.22.pom
+org.brotli:dec:0.1.2	MIT (Brotli)	https://repo.maven.apache.org/maven2/org/brotli/dec/0.1.2/dec-0.1.2.pom
+org.jetbrains.kotlin:kotlin-android-extensions-runtime:2.2.10	The Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-android-extensions-runtime/2.2.10/kotlin-android-extensions-runtime-2.2.10.pom
+org.jetbrains.kotlin:kotlin-annotations-jvm:1.3.72	The Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-annotations-jvm/1.3.72/kotlin-annotations-jvm-1.3.72.pom
+org.jetbrains.kotlin:kotlin-bom:1.8.22	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-bom/1.8.22/kotlin-bom-1.8.22.pom
+org.jetbrains.kotlin:kotlin-parcelize-runtime:2.2.10	The Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-parcelize-runtime/2.2.10/kotlin-parcelize-runtime-2.2.10.pom
+org.jetbrains.kotlin:kotlin-reflect:2.2.10	The Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-reflect/2.2.10/kotlin-reflect-2.2.10.pom
+org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.10	The Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk7/2.2.10/kotlin-stdlib-jdk7-2.2.10.pom
+org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22	The Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib-jdk8/1.8.22/kotlin-stdlib-jdk8-1.8.22.pom
+org.jetbrains.kotlin:kotlin-stdlib:2.2.20	Apache-2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-stdlib/2.2.20/kotlin-stdlib-2.2.20.pom
+org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2	Apache-2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-android/1.10.2/kotlinx-coroutines-android-1.10.2.pom
+org.jetbrains.kotlinx:kotlinx-coroutines-bom:1.10.2	Apache-2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-bom/1.10.2/kotlinx-coroutines-bom-1.10.2.pom
+org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.10.2	Apache-2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core-jvm/1.10.2/kotlinx-coroutines-core-jvm-1.10.2.pom
+org.jetbrains.kotlinx:kotlinx-coroutines-core:1.10.2	Apache-2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-core/1.10.2/kotlinx-coroutines-core-1.10.2.pom
+org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.10.2	Apache-2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-coroutines-play-services/1.10.2/kotlinx-coroutines-play-services-1.10.2.pom
+org.jetbrains.kotlinx:kotlinx-serialization-bom:1.7.3	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-bom/1.7.3/kotlinx-serialization-bom-1.7.3.pom
+org.jetbrains.kotlinx:kotlinx-serialization-core-jvm:1.7.3	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core-jvm/1.7.3/kotlinx-serialization-core-jvm-1.7.3.pom
+org.jetbrains.kotlinx:kotlinx-serialization-core:1.7.3	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/kotlinx/kotlinx-serialization-core/1.7.3/kotlinx-serialization-core-1.7.3.pom
+org.jetbrains:annotations:23.0.0	The Apache Software License, Version 2.0	https://repo.maven.apache.org/maven2/org/jetbrains/annotations/23.0.0/annotations-23.0.0.pom
+org.jspecify:jspecify:1.0.0	The Apache License, Version 2.0	https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.pom

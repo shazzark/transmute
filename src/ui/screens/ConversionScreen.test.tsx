@@ -209,6 +209,18 @@ describe('ConversionScreen Convert action', () => {
     await act(async () => { finishConversion?.({ status: 'done', summary: null, outputPath: '/cache/output.mp4', failure: null }); });
   });
 
+  it('explains shared exports and cache retention in the offline privacy policy', async () => {
+    mocks.pathname = '/settings';
+    await act(async () => { renderer.update(React.createElement(ConversionScreen)); });
+    await act(async () => { button(renderer, 'Privacy policy')?.props.onPress(); });
+    const text = renderer.root.findAll(node => String(node.type) === 'Text').map(node => String(node.props.children)).join(' ');
+    expect(text).toContain('shared media automatically');
+    expect(text).toContain('cache');
+    expect(text).toContain('PRIVACY.md');
+    await act(async () => { button(renderer, 'Hide privacy policy')?.props.onPress(); });
+    expect(button(renderer, 'Privacy policy')).toBeDefined();
+  });
+
   it('opens the complete offline license text from Settings with a scrollable back route', async () => {
     mocks.pathname = '/settings';
     await act(async () => { renderer.update(React.createElement(ConversionScreen)); });
@@ -223,6 +235,7 @@ describe('ConversionScreen Convert action', () => {
     expect(text).toContain('GNU LESSER GENERAL PUBLIC LICENSE');
     expect(text).toContain('Apache License');
     expect(text).toContain('AOMedia Patent License');
+      expect(text).toContain('standard-navigation 0.0.5');
       expect(text).toContain('libjpeg-turbo 2.1.5.1');
       expect(text).toContain('PNG Reference Library License');
       expect(text).toContain('LLVM Exceptions to the Apache 2.0 License');

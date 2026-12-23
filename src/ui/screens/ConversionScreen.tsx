@@ -7,6 +7,7 @@ import * as Sharing from 'expo-sharing';
 import { useVideoPlayer, VideoView } from 'expo-video';
 import { usePathname, useRootNavigationState, useRouter } from 'expo-router';
 import { licenseTexts } from '../../content/openSourceLicenseTexts';
+import metroNotices from '../../content/metroNotices.json';
 import { nativeRuntimeLicenseTexts } from '../../content/nativeRuntimeLicenseTexts';
 
 import { initialJobState, jobReducer, type JobAction } from '../../application/convertJob';
@@ -226,6 +227,7 @@ export function ConversionScreen(): React.JSX.Element {
   const [gifFrameRate, setGifFrameRate] = useState('12');
   const [notificationPermission, setNotificationPermission] = useState('Checking…');
   const [introVisible, setIntroVisible] = useState(false);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const [introReducedMotion, setIntroReducedMotion] = useState(false);
   const introPath = useRef(pathname);
 
@@ -485,7 +487,7 @@ export function ConversionScreen(): React.JSX.Element {
       cancelSignal.current.cancelled = true;
       apply({ type: 'queue/cancelAll' });
       cancelActiveConversion();
-      setNotificationNotice('Android stopped the background conversion after its data transfer time limit. Open Transmute to start it again.');
+      setNotificationNotice('Android stopped the background conversion after its time limit. Open Transmute to start it again.');
     }),
     [apply],
   );
@@ -1396,6 +1398,20 @@ export function ConversionScreen(): React.JSX.Element {
                 <Text style={styles.caption}>Version {Constants.expoConfig?.version ?? 'unknown'}</Text>
                 <Text style={styles.caption}>Transmute converts media locally. Conversion history and app-owned output files stay on this device after a restart; nothing is uploaded.</Text>
               </View>
+              <SecondaryButton label={privacyOpen ? 'Hide privacy policy' : 'Privacy policy'} onPress={() => setPrivacyOpen(!privacyOpen)} />
+              {privacyOpen ? (
+                <View style={styles.activityRow}>
+                  <Text style={styles.resultTitle} accessibilityRole="header">Transmute privacy policy</Text>
+                  <Text style={styles.caption}>Transmute processes selected media, subtitles and file information on this device. No account, ads or analytics. The app does not send your files or history to the developer. Notifications may show filenames on your lock screen.</Text>
+                  <Text style={styles.caption}>Results keeps names, job details and converted files until you delete them or clear app storage. Temporary copies may remain in the cache. Android backup and device transfer are disabled for app data.</Text>
+                  <Text style={styles.caption}>Single conversions try to save a separate copy to shared media automatically. Other apps with permission may access or sync it. Delete exports separately. Files you pick, save or share through other providers follow their policies.</Text>
+                  <Text style={styles.caption} selectable>Developer contact and full policy (opens GitHub in your browser): github.com/shazzark/transmute/blob/main/PRIVACY.md</Text>
+                  <SecondaryButton label="Open privacy policy in browser" onPress={() => {
+                    void Linking.openURL('https://github.com/shazzark/transmute/blob/main/PRIVACY.md')
+                      .catch(() => AccessibilityInfo.announceForAccessibility('Unable to open the browser. Copy the address above.'));
+                  }} />
+                </View>
+              ) : null}
               <SecondaryButton label="Third-party notices and licenses" onPress={() => router.push('/notices' as never)} />
             </View>
           ) : null}
@@ -1497,14 +1513,14 @@ export function ConversionScreen(): React.JSX.Element {
           {showNotices ? (
             <View style={styles.section}>
               <Text style={styles.sectionLabel} accessibilityRole="header">Open-source notices and licenses</Text>
-              <Text style={styles.caption} accessibilityRole="text">Transmute bundles the components listed below in the statically linked ARMv7 media engine. License text is included in this screen for offline access. Native dependency versions and source-build details are recorded in THIRD_PARTY_NOTICES.md and scripts/ffmpeg-build.md in the source repository.</Text>
+              <Text style={styles.caption} accessibilityRole="text">Transmute includes the following components in its ARM64 and ARMv7 builds. License texts are available here offline.</Text>
               <Text style={styles.resultTitle} accessibilityRole="header">Android native runtime attributions</Text>
               <Text style={styles.caption} accessibilityRole="text">The APK includes Fresco 3.7.0 image pipeline code and its statically compiled libjpeg-turbo 2.1.5.1, libpng 1.6.37, giflib 5.2.1, and libwebp 1.3.2 codecs. React Native 0.88.0 and Hermes 260318099.0.4; Expo 58.0.19; Gesture Handler, Screens, Reanimated, Worklets, and Nitro Modules are also bundled. fbjni 0.7.0, AndroidX DataStore 1.1.7, and Square zstd-kmp 0.4.0 use Apache-2.0. libc++_shared.so is from Android NDK 27.1.12297006. Complete component versions, license identifiers, and source provenance are documented in THIRD_PARTY_NOTICES.md.</Text>
               <Text style={styles.resultTitle} accessibilityRole="header">Component attribution</Text>
               <Text style={styles.caption} accessibilityRole="text">munim-ffmpeg 0.9.2 wrapper — Apache-2.0. FFmpeg 9.0.2 — LGPLv3. LAME 3.100 — GNU Library GPL version 2; FriBidi 1.0.17 — LGPLv2.1-or-later. Opus 1.6.1 and libvpx 1.17.0 — BSD. dav1d 1.5.4 and libaom 3.15.1 — BSD; both include the applicable AOMedia patent license terms. OpenH264 2.6.0 — BSD. libass 0.17.5 — ISC. FreeType 2.14.3 — FreeType License (FTL). HarfBuzz 14.5.1, fontconfig 2.18.3 and Expat 2.8.5 — their included MIT-style notices. mbedTLS 3.6.7 — Apache-2.0 selected from its dual license. zlib is provided by Android.</Text>
               <Text style={styles.resultTitle} accessibilityRole="header">Source and relinking</Text>
-              <Text style={styles.caption} accessibilityRole="text">The corresponding Transmute source is published at github.com/shazzark/transmute. Matching native dependency sources and the upstream build/relink scripts are distributed as transmute-v0.2.0-beta.1-native-sources.tar.gz on this beta's GitHub release. The FFmpeg build configuration and relinking route are in scripts/ffmpeg-build.md; the media engine scripts are in the included munim-ffmpeg v0.9.2 source. FFmpeg and other LGPL libraries are statically linked into libmunimffmpeg.so. Their terms require the notices and a practical way to replace the library with a modified compatible build. Transmute does not restrict reverse engineering for debugging such modifications. The app works offline and does not fetch licenses or media.</Text>
-              {Object.entries({ ...licenseTexts, ...nativeRuntimeLicenseTexts }).map(([title, text]) => (
+              <Text style={styles.caption} selectable>See github.com/shazzark/transmute/blob/main/release/NATIVE_SOURCE_BUNDLE.md for corresponding source and rebuild instructions. FFmpeg and other LGPL libraries are linked into libmunimffmpeg.so. You may replace them with modified compatible versions and reverse engineer to debug those changes.</Text>
+              {Object.entries({ ...licenseTexts, ...nativeRuntimeLicenseTexts, ...metroNotices }).map(([title, text]) => (
                 <View key={title} style={styles.activityRow}>
                   <Text style={styles.resultTitle} accessibilityRole="header">{title}</Text>
                   <Text style={styles.caption} selectable accessibilityRole="text">{text}</Text>

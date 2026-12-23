@@ -4,6 +4,8 @@
 
 ## Status
 
+For the current Play candidate see [project status](PROJECT_STATUS.md), [owner checklist and Data safety](release/PLAY_CONSOLE.md), [listing](release/PLAY_LISTING.md) and [privacy policy](PRIVACY.md). Earlier beta evidence follows.
+
 **Phases 1–8 remain open pending their full acceptance evidence.** Transmute has local SQLite history and durable app-owned results. Video-to-GIF conversion is verified on the A13 for animated playback, Save to Phone, Share, and offline relaunch; device cancellation/failure cleanup remains open. Current device evidence and remaining checks are recorded in `implementation-plan.md` and `tasks.md`.
 
 Phases 1–8 remain open pending their full acceptance evidence. The A13 (`R58T402DKYB`) is authorized. The 2026-11-12 ARMv7 release APK is 60,120,069 bytes (SHA-256 `7BB608D139B834A07FF1810A8106067DD364517123D0D6D303C8DC99FC03F143`); its hash matches the installed package pulled from the phone. It was installed with `adb install -r`, preserving app data, and is signed with the local Android debug/test certificate, not a production release key. Its merged manifest has no `INTERNET` or broad storage/media permission. Full device and automated evidence is recorded in `tasks.md` and `implementation-plan.md`.
@@ -56,9 +58,9 @@ Select several files in one trip through the system picker; they are converted s
 
 Conversions run in the app's own process, so Android needs a foreground service to keep a backgrounded app from being frozen or killed. The service is a local Expo module (`modules/transmute-background`), not a dependency: it shows one ongoing, silent notification with the batch position, the current file, and overall progress, plus a Cancel action that stops the batch the same way Cancel All does.
 
-- Declared as `android:foregroundServiceType="dataSync"`, the truthful description of "work that finishes on its own schedule"; Android 14+ rejects a foreground service without a type.
+- Android 15+ uses mediaProcessing. Android 10 through 14 use dataSync for local conversion. Earlier releases use the untyped service call.
 - The notification channel is created before the startup permission request. If permission is refused, the conversion still runs and the screen says the notification is unavailable.
-- Apps targeting Android 15+ can run `dataSync` foreground services for up to six hours in a 24-hour period while backgrounded. Transmute stops the service and cancels the active batch if Android calls its timeout callback; this native path still needs device verification.
+- Apps targeting Android 15+ can run each of the `mediaProcessing` and `dataSync` foreground service types for up to six hours in a 24-hour period while backgrounded. Transmute stops the service and cancels the active batch if Android calls its timeout callback; this native path still needs device verification.
 
 ## Subtitle support
 
