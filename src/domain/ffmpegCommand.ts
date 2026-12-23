@@ -29,6 +29,7 @@ export interface BuildArgvInput {
   readonly outputPath: string;
   /** Required for video presets; ignored by audio-only presets. */
   readonly encoder?: VideoEncoderSelection;
+  readonly copyH264?: boolean;
   /**
    * Whether the probed source has an audio stream. A video preset without audio
    * gets `-an` instead of audio codec arguments, so FFmpeg is not asked to
@@ -154,14 +155,15 @@ export function buildConversionArgv(input: BuildArgvInput): string[] {
       argv.push('-map', `${SIDECAR_INPUT_INDEX}:s:0`);
     }
 
-    argv.push('-c:v', encoder.encoder);
-    if (preset.videoBitrate) {
-      argv.push('-b:v', preset.videoBitrate);
-    }
-    argv.push('-pix_fmt', encoder.pixelFormat);
-    // WebM's libvpx options live here; no other preset has any.
-    if (preset.extraVideoArgs) {
-      argv.push(...preset.extraVideoArgs);
+    if (input.copyH264 && encoder.encoder === 'h264_mediacodec') {
+      // Avoid dropping frames in a redundant MediaCodec round trip. Audio and
+      // subtitle mappings still apply, including newly supplied sidecars.
+      argv.push('-c:v', 'copy');
+    } else {
+      argv.push('-c:v', encoder.encoder);
+      if (preset.videoBitrate) argv.push('-b:v', preset.videoBitrate);
+      argv.push('-pix_fmt', encoder.pixelFormat);
+      if (preset.extraVideoArgs) argv.push(...preset.extraVideoArgs);
     }
 
     if (sourceHasAudio && preset.audioCodec) {

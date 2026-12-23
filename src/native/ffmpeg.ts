@@ -15,6 +15,7 @@ import {
   listEncoders as engineListEncoders,
   listMuxers as engineListMuxers,
 } from 'munim-ffmpeg';
+import { File } from 'expo-file-system';
 
 import type { ConversionPorts, ConvertRequest, ProbeOutcome } from '../application/runConversion';
 import type { EngineOutcome } from '../domain/errors';
@@ -99,6 +100,36 @@ export function ffmpegVersion(): string {
 /** The ports object the application layer receives in the running app. */
 export const enginePorts: ConversionPorts = {
   probe,
+  readSubtitle: path => new File(path).text(),
+  async inspectOutput(path) {
+    // Munim 0.9.2 does not reset FFprobe's interval state between calls.
+    // Use its ordinary metadata probe and decode one frame to each job-local
+    // scratch file. Empty streams can still give FFmpeg exit code zero.
+    const picture = new File(path + '.frame');
+    const sound = new File(path + '.pcm');
+    try {
+      const { streams = [] } = await getMediaInformation(path);
+      const video = streams.find(s => s.codec_type === 'video' && !s.disposition?.attached_pic);
+      const audio = streams.find(s => s.codec_type === 'audio');
+      if (!video && !audio) return { streams: [] };
+      const args = ['-y', '-hide_banner', '-i', path];
+      if (video) args.push('-map', '0:V:0', '-frames:v', '1', '-vf', 'scale=2:2',
+        '-threads:v', '1', '-pix_fmt', 'yuv420p', '-f', 'rawvideo', picture.uri);
+      if (audio) args.push('-map', '0:a:0', '-frames:a', '1', '-f', 's16le', sound.uri);
+      const result = await execute(args, undefined, undefined, id => { activeSessionId = id; });
+      if (!result.success || result.cancelled || result.returnCode !== 0) return null;
+      return { streams: [
+        ...(video ? [{ ...video, sampleDecoded: picture.exists && picture.size === 6 }] : []),
+        ...(audio ? [{ ...audio, sampleDecoded: sound.exists && sound.size > 0 }] : []),
+      ] };
+    } catch {
+      return null;
+    } finally {
+      activeSessionId = null;
+      if (picture.exists) picture.delete();
+      if (sound.exists) sound.delete();
+    }
+  },
   listEncoders: () => engineListEncoders(),
   listMuxers: () => engineListMuxers(),
   convert,

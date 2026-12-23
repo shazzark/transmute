@@ -43,6 +43,7 @@ export interface MediaSummary {
   readonly durationLabel: string | null;
   readonly container: string | null;
   readonly videoCodec: string | null;
+  readonly videoPixelFormat?: string;
   readonly audioCodec: string | null;
   readonly width: number | null;
   readonly height: number | null;
@@ -139,6 +140,7 @@ export function summariseProbe(information: RawProbeInformation | null | undefin
     durationLabel: formatDuration(durationMs),
     container: information?.format?.format_name ?? null,
     videoCodec: video?.codec_name ?? null,
+    ...(typeof video?.pix_fmt === 'string' ? { videoPixelFormat: video.pix_fmt } : {}),
     audioCodec: audio?.codec_name ?? null,
     width: positiveInt(video?.width),
     height: positiveInt(video?.height),

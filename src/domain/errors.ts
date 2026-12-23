@@ -20,6 +20,7 @@ export type FailureCode =
   | 'conversion-cancelled'
   | 'save-failed'
   | 'output-missing'
+  | 'output-invalid'
   | 'subtitle-invalid'
   | 'subtitle-pick-failed'
   | 'subtitle-unsupported'
@@ -75,7 +76,7 @@ export function describeEngineOutcome(outcome: EngineOutcome): Failure | null {
     };
   }
 
-  if (outcome.success) {
+  if (outcome.success && outcome.returnCode === 0) {
     return null;
   }
 

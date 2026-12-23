@@ -1,6 +1,48 @@
 # Transmute Play candidate · 23 December 2026
 
-**Hold publication.** The following implementation record supersedes the historical audit below. No Play Console upload, GitHub release, push or deployment was performed.
+**Conversion integrity update, 23 December 2026.** The missing-video reproduction passes on the A13 and 16 KB emulator. Publication remains pending. No Play Console upload, GitHub release, push or deployment was performed. The earlier builds below are historical.
+
+## Current signed build
+
+Built from 00d566a plus the conversion fixes in this commit via scripts/build-android.ps1 -PlayBundle -SkipPrebuild. No native configuration change. The final Gradle run succeeded in 5m 38s. TypeScript passed. Vitest passed 446 tests in 36 files, including false success, missing frames, cover art, lost audio, GIF, malformed subtitles, repeated native inspections and scratch cleanup.
+
+- `android/app/build/outputs/bundle/release/app-release.aab`, also retained as ignored `.local-recovery/integrity2-signed.aab`. SHA-256 `43f157b024b8c9cbd2000293c33e99c806c51793139075d53e7cb1b584753119`. Jarsigner and bundletool validate passed. Upload certificate `1499d8f46061bcd589aac34bad7987c48bc3109dd923f9b128011ea2d965d662`.
+- dev.transmute.app 0.2.0-beta.1 (3), min 24, target 36. Manifest and all 58 library inspection rows including hashes match the previous signed candidate. All 29 ARM64 libraries still have 16 KB alignment. The universal APK passed zipalign -c -P 16 4 and apksigner verification. Local device packages use the QA signer, not Play App Signing.
+
+## Missing MP4 video — reproduction and fix
+
+The 137,570-byte fixture Transmute-QA-source-176x144.mp4 (SHA-256 `0bfb846aa5726b64404a94aec6e13cd79ce5b1246024e30f66a7c9dc76417dad`) has 42 Constrained Baseline H.264 yuv420p frames at 15 fps, AAC and mov_text. Reinstalled the archived universal APK f37bd1e0… on a disposable API 37 Pixel 5 emulator. Picked the fixture as QAold.mp4, converted to MP4, opened Results and pulled the auto-export. Ready was reproduced with exactly the old 43,337-byte SHA-256 `13971f50c726c96fa2d0812a773c6e04190934e5310df17f38ea99c07fe3328e`. FFprobe found AAC and mov_text only. Explicit video decode failed with no matching stream. The old app required engine success, which HybridMunimFfmpeg.kt defines as returnCode == 0. This establishes exit zero by control flow. No raw historic FFmpeg session transcript was available.
+
+Reconstructed the original arguments from the builder and fixture. The explicit mappings were correct.
+
+```
+-y -hide_banner -i INPUT -map 0:v:0 -map 0:a:0? -map 0:s:0 -c:v h264_mediacodec -b:v 2M -pix_fmt nv12 -c:a aac -b:a 128k -c:s:0 mov_text -metadata:s:s:0 language=und -disposition:s:0 default -movflags +faststart OUTPUT.mp4
+```
+
+The emulator configured c2.android.avc.encoder and logged discarded buffers. No usable video reached the MP4. The old pipeline treated a file and successful exit as sufficient. For compatible H.264 yuv420p inputs headed to the Android H.264 encoder, use -c:v copy without bitrate or pixel conversion. This preserves source quality and bitrate. Audio and subtitle handling stay active. Other inputs still transcode. The exact cause inside the emulator codec or FFmpeg drain path remains unproven.
+
+Before success, probe the job-local output and decode one actual video frame to a 2×2 YUV sample and one audio frame to PCM when present. Require a non-cover video frame with dimensions and source audio when expected, decoded audio alone for extraction, silent GIF frames for GIF, and valid timed text with nonblank content for SRT/VTT. Reject failed or empty samples and remove only the current job's scratch output. Durable copy also checks byte length. This is a bounded sample, not a full-file corruption scan. Old Results remain untouched, including the deliberately retained failed reproduction.
+
+An initial test build b1755d0f… passed MP4 but the next picker triggered SIGSEGV in libmunimffmpeg.so on the A13. The upstream reset hook does not clear custom FFprobe interval state. The final build avoids that API and uses ordinary metadata probes plus one-frame FFmpeg outputs. The same A13 process (28318) then completed WebM, MP3, GIF, SRT, VTT and a two-job MP4 queue without the repeat crash.
+
+## Device acceptance
+
+| Target and exact QA artifact | Result |
+|---|---|
+| Samsung SM-A135F, Android 14/API 34, armeabi-v7a, 4 KB. Bundletool split archive SHA-256 `90e94c5daedd4ab1c9971067dd41cd2bff99446b3a9325de0304056303974147`. Isolated dev.transmute.app.integrity23 with package, authorities and private permission renamed to protect the original and QA installations. | TI2343F1.mp4, 145,232 bytes, SHA-256 `41b42af81cd3ca445fc08a41c91a527992f4f5bf2354da5e4afcee24dd9d74da`. 42 H.264 frames, 120 decoded AAC frames, one subtitle cue. Playback frames 13 → 41 after relaunch. |
+| API 37 x86_64 emulator, ARM64 translation, 16,384-byte pages, primary ABI arm64-v8a. Universal APK SHA-256 `fb679d1cb29b2eedc2134e4b440fd7082f492004d8c62768c5bc26d63da002fd`. Updated over the failing APK. | QAnew.mp4, 145,085 bytes, SHA-256 `ab0b5c02f8088d341cf2e53b077616c8041572cd578cbf6fa6473d23dfc086a9`. Same frame and cue counts. Playback frames 26 → 41. Earlier Result retained. |
+
+Both MP4s fully decoded with exit 0 and decoded-video SHA-256 `e43b7c042b341b56985d6ec7ea4b7adcf3443c9d0d13c8036614e1bcd0ff4884`, identical to the source. Additional physical A13 checks passed.
+
+- VP9 WebM → MP4 using OMX.Exynos.AVC.Encoder produced 42 H.264 frames, 131 AAC frames and a mov_text cue. Playback advanced from frame 12 to 41. Export SHA-256 `bfce815e9776a6e7fe149a8edda125d26cf980c776207177c72fc8b722ad8284`.
+- MP3 had 108 decoded audio frames. GIF had 34 frames at 480×393 and no audio. SRT and VTT extracted successfully. VTT preview showed the expected 0–2.800 s cue. No independent SRT export comparison.
+- WebM export SHA-256 `85b11ced710ce3ad9b4cc649930f0577863ea059be3b9ef2d93fb66c55ca4da4` had 42 VP9 frames, 140 Opus frames and one WebVTT cue. Playback advanced from frame 12 to 41 and Android initialized c2.android.opus.decoder. FFmpeg 8.0 printed an Opus header warning at the end of the packet listing, also reproduced with a fresh desktop sine-wave WebM control. Decoding with libopus normally and with -fflags +noparse+nofillin both exited 0 with identical PCM SHA-256 `5e16d95bb0ea5306b0fd10ac470ca2ccf155eb052f4880313bf8838333163900`. Bypassing the parser eliminated the warning. No audio corruption demonstrated, so no WebM encoding change. Listening quality was not independently assessed.
+
+Ignored evidence includes integrity2-*.aab, integrity2-*.apks, integrity2-libs.csv, integrity2-tests.log, integrity2-a13.*, integrity2-emu.mp4, integrity2-transcode-a13.mp4, ti23-screen11–16.png, final-frame21–22.png, ti23-oldready2.xml and ti23-afterready.xml. The isolated phone app and disposable QA files were retained.
+
+**Remaining gates.** Physical ARM64 is pending. The emulator recorded one app-not-responding exit after update and low-memory process deaths while picking files. Relaunch and retry succeeded. Investigate picker recovery and startup on native hardware. Confirm non-H.264 inputs on 16 KB ARM64, then complete the outstanding release and Console checks below. No public version code reservation was verified.
+
+## Historical production build readiness · 23 December 2026
 
 ### Final artifact and acceptance
 

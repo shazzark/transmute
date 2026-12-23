@@ -25,6 +25,9 @@ function makePorts(overrides: Partial<ExtractionPorts> = {}): Fakes {
     createJobDirectory,
     removeDirectory,
     fileExists: async () => true,
+    readSubtitle: async path => path.endsWith('.vtt')
+      ? 'WEBVTT\n\n00:00.000 --> 00:01.000\nHello'
+      : '1\n00:00:00,000 --> 00:00:01,000\nHello',
     listDirectory: async () => [],
     joinPath: (directory, name) => `${directory}/${name}`,
     ...overrides,
@@ -146,6 +149,13 @@ describe('extractSubtitles — the engine refuses', () => {
 
     expect(outcome.status === 'failed' && outcome.failure.detail).toContain('Exit code 1');
     expect(outcome.status === 'failed' && outcome.failure.detail).toContain('Invalid argument');
+  });
+
+  it.each(['', 'text', '1\n00:00:00,000 --> 00:00:01,000\n\n'])('rejects unusable cue text %j', async text => {
+    const { ports, removeDirectory } = makePorts({ readSubtitle: async () => text });
+    const result = await extractSubtitles({ ...base, ports, dispatch: trackDispatch().dispatch });
+    expect(result).toMatchObject({ status: 'failed', failure: { code: 'output-invalid' } });
+    expect(removeDirectory).toHaveBeenCalledTimes(1);
   });
 
   it('refuses to report success when no file was written', async () => {

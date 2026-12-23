@@ -11,13 +11,13 @@ import { describeExtractionFailure, type Failure } from '../domain/errors';
 import { buildExtractionArgv, InvalidCommandError } from '../domain/ffmpegCommand';
 import { resolveCollision } from '../domain/naming';
 import type { SubtitleAction, ExtractedSubtitleFile } from '../domain/subtitleIntent';
-import { subtitleOutputName, type SubtitleFormat } from '../domain/subtitles';
+import { subtitleOutputName, validateSidecar, type SubtitleFormat } from '../domain/subtitles';
 import type { CancelSignal, ConversionPorts } from './runConversion';
 
 /** The subset of the conversion ports an extraction needs. */
 export type ExtractionPorts = Pick<
   ConversionPorts,
-  'convert' | 'createJobDirectory' | 'removeDirectory' | 'fileExists' | 'listDirectory' | 'joinPath'
+  'convert' | 'createJobDirectory' | 'removeDirectory' | 'fileExists' | 'listDirectory' | 'joinPath' | 'readSubtitle'
 >;
 
 export interface ExtractOptions {
@@ -82,7 +82,7 @@ export async function extractSubtitles(options: ExtractOptions): Promise<Extract
       },
     });
 
-    if (!outcome.success || outcome.cancelled) {
+    if (!outcome.success || outcome.returnCode !== 0 || outcome.cancelled) {
       await ports.removeDirectory(jobDirectory);
       const failure = describeExtractionFailure(outcome);
       dispatch({ type: 'extract/failed', failure });
@@ -102,6 +102,19 @@ export async function extractSubtitles(options: ExtractOptions): Promise<Extract
       return { status: 'failed', failure: missing };
     }
 
+    const text = await ports.readSubtitle(outputPath);
+    const valid = validateSidecar({ name: outputName, text });
+    if (!valid.ok || !/-->[^\r\n]*\r?\n[^\S\r\n]*\S/.test(text) || cancelSignal?.cancelled) {
+      await ports.removeDirectory(jobDirectory);
+      const failure: Failure = {
+        code: 'output-invalid',
+        title: cancelSignal?.cancelled ? 'Extraction cancelled' : 'No readable subtitles',
+        message: cancelSignal?.cancelled ? 'Extraction stopped.' : 'The file has no usable timed subtitle text.',
+        recovery: 'Try another track or subtitle format.',
+      };
+      dispatch({ type: 'extract/failed', failure });
+      return { status: 'failed', failure };
+    }
     const output: ExtractedSubtitleFile = { name: outputName, path: outputPath };
     dispatch({ type: 'extract/succeeded', output });
     return { status: 'done', output };

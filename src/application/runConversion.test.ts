@@ -43,6 +43,13 @@ function makePorts(overrides: Partial<ConversionPorts> = {}): Fakes {
 
   const ports: ConversionPorts = {
     probe: async () => probeOk,
+    readSubtitle: async () => '',
+    inspectOutput: async path => {
+      const audio = { codec_type: 'audio', sampleDecoded: true };
+      const video = { codec_type: 'video', width: 176, height: 144, sampleDecoded: true };
+      if (path.endsWith('.gif')) return { streams: [{ ...video, codec_name: 'gif' }] };
+      return { streams: /\.(mp4|mkv|mov|webm)$/.test(path) ? [video, audio] : [audio] };
+    },
     listEncoders: async () => ['h264_mediacodec', 'libopenh264', 'aac'],
     listMuxers: async () => ['gif', 'mp4', 'matroska', 'webm'],
     convert,
@@ -426,6 +433,35 @@ describe('runConversion — failures', () => {
 
     expect(result.failure?.code).toBe('output-missing');
     expect(removeDirectory).toHaveBeenCalledTimes(1);
+  });
+
+  it('rejects exit-zero MP4 with only AAC and mov_text before publishing a result', async () => {
+    const { ports, removeDirectory } = makePorts({
+      inspectOutput: async () => ({ streams: [
+        { codec_type: 'audio', codec_name: 'aac', sampleDecoded: true },
+        { codec_type: 'subtitle', codec_name: 'mov_text', sampleDecoded: true },
+      ] }),
+    });
+    const tracker = trackState();
+    const result = await runConversion({ source, preset: getPreset('mp4'), ports, dispatch: tracker.dispatch });
+    expect(result).toMatchObject({ status: 'failed', outputPath: null, failure: { code: 'output-invalid' } });
+    expect(tracker.actions.some(a => a.type === 'convert/succeeded')).toBe(false);
+    expect(removeDirectory).toHaveBeenCalledWith('/cache/jobs/job-1');
+  });
+
+  it('copies compatible AVC without encoder options and keeps explicit mapping', async () => {
+    const { ports, convert } = makePorts({
+      probe: async () => ({ ...probeOk, information: { streams: [
+        { codec_type: 'video', codec_name: 'h264', pix_fmt: 'yuv420p', width: 176, height: 144 },
+        { codec_type: 'audio', codec_name: 'aac' }, { codec_type: 'subtitle', codec_name: 'mov_text' },
+      ] } }),
+    });
+    const result = await runConversion({ source, preset: getPreset('mp4'), ports, dispatch: trackState().dispatch });
+    expect(result.status).toBe('done');
+    const argv = convert.mock.calls[0]?.[0].argv as string[];
+    expect(argv).toEqual(expect.arrayContaining(['0:v:0', '0:a:0?', '0:s:0', 'copy', 'mov_text']));
+    expect(argv).not.toContain('-pix_fmt');
+    expect(argv).not.toContain('-b:v');
   });
 
   it('turns a bad path into a specific failure and cleans up', async () => {

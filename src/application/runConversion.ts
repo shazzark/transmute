@@ -28,6 +28,7 @@ import {
   type Failure,
 } from '../domain/errors';
 import { buildConversionArgv, buildGifArgv, InvalidCommandError, type GifOptions } from '../domain/ffmpegCommand';
+import { checkMediaOutput } from '../domain/outputIntegrity';
 import { buildOutputName, resolveCollision, sanitizeBaseName } from '../domain/naming';
 import type { Preset, PresetId } from '../domain/presets';
 import { progressFromStatistics } from '../domain/progress';
@@ -53,6 +54,8 @@ export interface ConvertRequest {
 export interface ConversionPorts {
   /** FFprobe through the engine, returning the parsed report. */
   probe(path: string): Promise<ProbeOutcome>;
+  inspectOutput(path: string): Promise<RawProbeInformation | null>;
+  readSubtitle(path: string): Promise<string>;
   /** Encoders the bundled build can write. */
   listEncoders(): Promise<readonly string[]>;
   /** Container formats the bundled FFmpeg build can write. */
@@ -378,6 +381,7 @@ export async function runConversion(options: RunConversionOptions): Promise<Conv
         ? { encoder: { encoder: choice.encoder, pixelFormat: choice.pixelFormat } }
         : {}),
       sourceHasAudio: summary.hasAudio,
+      copyH264: summary.videoCodec === 'h264' && summary.videoPixelFormat === 'yuv420p',
       embeddedSubtitleTracks: summary.subtitleTracks,
       ...(sidecar !== undefined && subtitleTarget !== null
         ? {
@@ -442,7 +446,19 @@ export async function runConversion(options: RunConversionOptions): Promise<Conv
       return { status: 'failed', summary, outputPath: null, failure: missing };
     }
 
-    // Success keeps the directory: in Phase 1 that file is the only copy.
+    const report = await ports.inspectOutput(outputPath);
+    if (isCancelled(cancelSignal)) {
+      await cleanup(jobDirectory);
+      dispatch({ type: 'convert/cancelled' });
+      return { status: 'cancelled', summary, outputPath: null, failure: null };
+    }
+    const invalid = checkMediaOutput(report, preset, summary.hasAudio);
+    if (invalid) {
+      await cleanup(jobDirectory);
+      dispatch({ type: 'convert/failed', failure: invalid });
+      return { status: 'failed', summary, outputPath: null, failure: invalid };
+    }
+
     dispatch({ type: 'convert/succeeded', output: { name: outputName, path: outputPath } });
     return { status: 'done', summary, outputPath, failure: null };
   } catch (error) {
