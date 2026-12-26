@@ -1,8 +1,8 @@
-# Current handoff state · 26 December 2026
+# Current handoff state ï¿½ 26 December 2026
 
 ## Source and Git state
 
-Reviewed local release source is based on `e6587508604344cd135051a15ff846f17cf4844e` plus release fixes pending review and commit. `git fetch origin` completed. `origin/main` is `bd4037d81f0fb5f65e994ad4799ee10197a5c0c8`. Local `main` is two commits ahead and no fetched remote changes need integration. The source/release commit and this status refresh remain pending, followed by a normal push. This section supersedes earlier status below where candidate, device availability or checklist state differs.
+The reviewed release source and fixes are committed as `44f7490` (`Finalize code 5 Android release handoff`), on top of redesign/evidence commits `ea565ed` and `e658750`. `git fetch origin` completed. `origin/main` remains `bd4037d81f0fb5f65e994ad4799ee10197a5c0c8`, so local `main` is three commits ahead with no fetched remote changes to integrate. This status update is included in the final documentation-only handoff commit. Push is pending.
 
 ## Fresh signed artifacts
 
