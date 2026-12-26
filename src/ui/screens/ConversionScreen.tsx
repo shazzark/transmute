@@ -346,10 +346,11 @@ export function ConversionScreen(): React.JSX.Element {
     void (async () => {
       try {
         const cacheRecovery = await recoverInterruptedJob(interruptedRecoveryPorts);
-        const recoveredHistory = await recoverResultHistory(resultHistoryPorts);
+        let newlyInterrupted = false;
+        const recoveredHistory = await recoverResultHistory(resultHistoryPorts, () => { newlyInterrupted = true; });
         if (active) {
           setHistory(recoveredHistory);
-          if (cacheRecovery.interrupted || recoveredHistory.some((record) => record.status === 'interrupted')) {
+          if (cacheRecovery.interrupted || newlyInterrupted) {
             const cleanupMessage = cacheRecovery.cleanedPartialFiles
               ? 'The recorded partial output was removed.'
               : 'Older cache files were preserved because their job location was not recorded.';

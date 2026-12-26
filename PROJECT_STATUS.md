@@ -1,4 +1,60 @@
-# Transmute redesign · 23 December 2026
+# Current handoff state � 26 December 2026
+
+## Source and Git state
+
+Reviewed local release source is based on `e6587508604344cd135051a15ff846f17cf4844e` plus release fixes pending review and commit. `git fetch origin` completed. `origin/main` is `bd4037d81f0fb5f65e994ad4799ee10197a5c0c8`. Local `main` is two commits ahead and no fetched remote changes need integration. The source/release commit and this status refresh remain pending, followed by a normal push. This section supersedes earlier status below where candidate, device availability or checklist state differs.
+
+## Fresh signed artifacts
+
+The APK and Play AAB were built together in one Gradle invocation with `scripts/build-android.ps1 -PlayBundle -IncludeApk -SkipPrebuild`. Gradle succeeded in 9m 41s with 933 tasks. Both use the same source inputs and upload certificate. Package `dev.transmute.app`, version `0.2.0-beta.1` (versionCode 5), minimum API 24 and target API 36.
+
+- AAB `android/app/build/outputs/bundle/release/app-release.aab`, 74,041,919 bytes, SHA-256 `03B52383E1DBA896C39BE26D848CD50844BBE30B2164E1B61C44264A7AB3CF42`.
+- APK `android/app/build/outputs/apk/release/app-release.apk`, 57,975,000 bytes, SHA-256 `0FFB1DC19285BD12494AB46CB7C43C65BAF7589B2EC6F191546F86E79AF7A32`. It contains 29 native libraries for each of `arm64-v8a` and `armeabi-v7a`.
+- Android `apksigner verify` passed with APK V2. `jarsigner -verify` passed for the AAB. Both show upload certificate SHA-256 `1499d8f46061bcd589aac34bad7987c48bc3109dd923f9b128011ea2d965d662`. The certificate is self-signed and the AAB has no timestamp, expected for local app signing.
+- Bundletool 1.18.3 validation and base manifest dump passed against these exact files. The manifest reports the package/version/SDK values above. Native inventory checks showed all 29 ARM64 libraries are 16 KB aligned. ARMv7 has 20 libraries aligned to 4 KB and nine aligned to 16 KB. Production source map comparison was completed before packaging.
+
+## Checks and functional evidence
+
+TypeScript passed, all 455 tests across 37 files passed, and `node scripts/metro-notices.cjs --check` passed for 61 packages and 35 texts. On the A13, disposable-fixture checks covered SRT/VTT extraction and cue readback, embedded caption selection/playback, Save to Phone, Save to Documents, opening and dismissing the Share chooser, active cancellation, process-kill recovery, repeat-launch recovery, and disposable output/history deletion safety. Existing Results, source media and exported copies were preserved. Final-source regression tests cover one-time interrupted warnings and cleanup directory URI handling.
+
+Design approval is separately recorded in `release/USER_APPROVAL.md`. It is product approval only. The final signed artifacts were not installed on-device because the A13 disconnected and `adb devices` now returns no devices. Do not claim a fresh run of these exact signed bytes on the A13.
+
+## Relevant changes pending commit
+
+The intended release-related commit contains `LICENSES/README.md`, `LICENSES/runtime/README.md`, this status, `THIRD_PARTY_NOTICES.md`, `release/NATIVE_SOURCE_BUNDLE.md`, `release/USER_APPROVAL.md`, `scripts/build-android.ps1`, `scripts/ffmpeg-build.md`, `scripts/prepare-native-source-bundle.ps1`, the recovery and layout fixes in `src/application/`, `src/native/`, `src/ui/components/`, and `src/ui/screens/`, plus four runtime license/notice files under `LICENSES/runtime/`. Unrelated working-tree edits in `Readme.md`, `release/ANDROID_BETA.md`, `tasks.md`, `website/index.html` and untracked `design/` are preserved and excluded. Never add keystores, passwords, `.env` files, generated outputs, APK/AAB files or `.local-recovery/`.
+
+## Cloud-compatible next work
+
+After push, cloud can review the release commit and source-bundle script, verify source-only CI and tests, and refine source/documentation. The final source archive is pending because the pinned native archives and munim wrapper source are under ignored `.local-recovery/`. It must be generated from the final pushed commit and checked for its revision, source hashes and contents before any distribution.
+
+## Windows laptop, signing and A13 work
+
+The laptop is required to assemble that source archive from local recovery inputs, run any rebuild or signing task requiring the local secure password prompt, and compare generated artifact hashes with retained local outputs. Revalidate if any packaging/source change affects the app.
+
+A13 work requires reconnection before installing the exact final APK and rechecking captions, Save/Share, active cancellation, interrupted recovery, deletion safety, and the approved design/startup animation. Physical ARM64 runtime conversion, accessibility/TalkBack and Play Console account, testing, listing and policy tasks remain. Do not upload, publish or deploy without a later explicit request.
+
+---
+# Transmute redesign · 26 December 2026
+
+## Signed Play candidate · code 5
+
+- Built with `scripts/build-android.ps1 -PlayBundle -SkipPrebuild` from e658750 plus the working-tree fixes to PresetSelector and QueuePanel. Gradle completed 926 tasks. The signed file is `android/app/build/outputs/bundle/release/app-release.aab`. Identical retained copy and checksum in `.local-recovery/transmute-play-5.aab` and `.sha256`. 74,041,916 bytes, SHA-256 `95e78a812fc09773386278c62c29ec5074689f6e75bc8069ea307fd13e68dcad`. Nothing uploaded or published.
+- Bundletool validate passed. dev.transmute.app 0.2.0-beta.1 (5), minimum API 24, target 36, backup disabled, no debug flag, extracted native libraries. Same 26 permission names as code 4, including notifications and foreground services, without INTERNET or broad storage access.
+- Jarsigner verified the archive with warnings about the self-signed chain, absent timestamp, POSIX metadata and streaming manifest order. An independent Java JarFile read verified all 1,699 non-META-INF payloads against upload certificate SHA-256 `1499d8f46061bcd589aac34bad7987c48bc3109dd923f9b128011ea2d965d662` and found no duplicate names. Native dependency and architecture checks passed. All 58 library hashes matched code 4. All 29 ARM64 libraries meet 16 KB alignment. ARMv7 has 20 at 4 KB and nine at 16 KB.
+- The production source map matched ConversionScreen, PresetSelector and QueuePanel on disk. Packaged JS matched generated JS, SHA-256 `dcb5e24e5f5b8dc058c6b2b9bf2777631bb177f811226491181e8dc65d994389`. Local reports include report26.log, manifest26.xml, native26.csv and validate26.txt.
+- In-place QA rebuild fbd36a6d… confirmed WEBM fits at 200% (fix26 and fix26bottom). GIF conversion showed active progress and completion, then distinct animated frames (gifqueue26, gifdone26, gifplay26 and gifplay26b). Queue paired the 784 kB source size with the 1.1 MB GIF name. Completed rows now omit source size. Details retains output size. TypeScript and all 450 tests passed again.
+- Bundletool generated device-specific APKs from the final AAB with the project QA certificate for an in-place A13 update. Base, ARMv7, English and xxhdpi splits installed. Home opened with saved results. MP4 conversion completed 1/1 with notification, corrected Queue status and Ready 808 kB video playing at 00:01 of 00:05 (splitHome26, splitselected26, splitdone26, splitplay26). This is local split testing. Actual Play delivery and physical ARM64 remain open.
+- Before distribution, complete the account, testing, licensing, corresponding-source, public policy and listing work below. Use sanitized code 5 screenshots. Further QA includes TalkBack, deep links, cancellation and recovery, failure handling, Save/Share and broader subtitle cases. Earlier acceptance lists below describe their respective builds.
+
+## A13 follow-up
+
+- Compared Home, Convert, Queue, Results and Settings with design/reference on SM-A135F using the corrected code 5 QA APK (`ef4f84c6…` below). At 0.8 and 2.0 the bottom labels remained readable. Home kept Subtitles together at 2.0. Scrolled Convert, Results and Settings through the version footer. The references show sample thumbnails and populated queues. Actual video and audio rows use type icons, OGG explains its disabled state, and the empty queue offers Choose videos. Subtitle preservation remains automatic.
+- A force-stop followed by a launcher start showed the native logo, moving pieces, assembled wordmark and Home. With Android transition_animation_scale at 0.0 the custom sequence was skipped. Animator duration alone did not trigger React Native reduced motion. Both animation settings restored to 1.0 and font scale to 0.8.
+- Picked the synthetic five-second TMPlay5QA.mp4 in Downloads. MP4 conversion completed 1/1. Open result showed Ready, 808 kB and moving test bars with playback advancing to 00:01. This short job finished before the Queue capture. No existing result was deleted. Private local evidence under .local-recovery includes 26normal0–4, big26home, big261–4, scroll26*, d5launch26.mp4, motion26.mp4, selected26, active26, ready26 and playing26. Keep device images out of public listing assets.
+- WEBM split after WEB at 200%. PresetSelector now gives formats two columns above 1.25 font scale while keeping unavailable formats and GIF full width. TypeScript and 450 tests across 36 files passed.
+- Prepared local native source archive `.local-recovery/transmute-play-5-sources.tar.gz` (130,324,364 bytes, SHA-256 `73df6bba180408567f1027f752ca69a37bcdb84269a8a767b4a75a18ddff75ac`) using the pinned archive checks. No publication.
+
+## Historical QA checkpoint · 23 December 2026
 
 **Code 5 is a local QA build. No signed Play bundle for this redesign has been accepted.** Code 4 below predates these screens. Do not use its screenshots or binary as evidence for code 5. No upload, push, release or deployment.
 

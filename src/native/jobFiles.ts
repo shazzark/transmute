@@ -117,7 +117,8 @@ export const interruptedRecoveryPorts: InterruptedRecoveryPorts = {
     const prefix = `${cacheJobs.uri.replace(/\/+$/, '')}/`;
     const path = marker.jobDirectory;
     const name = path.startsWith(prefix) ? path.slice(prefix.length) : '';
-    if (!/^job-\d+-\d+$/.test(name)) return false;
+    // Expo may include the directory's trailing slash. Never accept a nested path.
+    if (!/^job-\d+-\d+\/?$/.test(name)) return false;
     const directory = new Directory(path);
     if (!directory.exists) return true;
     directory.delete();

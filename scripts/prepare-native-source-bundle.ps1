@@ -6,7 +6,9 @@ $tagZip = Join-Path $recovery 'munim-ffmpeg-source-v0.9.2.zip'
 $buildInfo = Join-Path $recovery 'munim-build-info.txt'
 $nativeArchive = Join-Path $recovery 'munim-ffmpeg-binaries-0.9.2.tar.gz'
 $code = (Get-Content (Join-Path $root 'app.json') -Raw | ConvertFrom-Json).expo.android.versionCode
-$folder = "transmute-play-$code-sources"
+$revision = git -C $root rev-parse --verify HEAD
+if ($LASTEXITCODE) { throw 'Cannot identify the application source revision.' }
+$folder = "transmute-android-$code-$($revision.Substring(0,12))-sources"
 $bundleRoot = Join-Path $recovery $folder
 $bundleName = "$folder.tar.gz"
 $bundlePath = Join-Path $recovery $bundleName
@@ -48,19 +50,21 @@ foreach ($name in $expectedSourceArchives) {
 }
 Copy-Item $tagZip (Join-Path $bundleRoot 'munim-ffmpeg-v0.9.2-source.zip')
 Copy-Item $buildInfo (Join-Path $bundleRoot 'upstream-build-info.txt')
-$bundleLicenses = Join-Path $bundleRoot 'LICENSES'
-New-Item -ItemType Directory -Path $bundleLicenses | Out-Null
-Get-ChildItem (Join-Path $root 'LICENSES') -Force | Where-Object { $_.Name -ne 'GPL-3.0.txt' } | ForEach-Object {
-  # The retained local GPL-3.0.txt edit is not canonical; bundle the untouched source copies instead.
-  Copy-Item -LiteralPath $_.FullName -Destination $bundleLicenses -Recurse
+# Export reviewed Git objects only. Generated Android projects can contain signing keys.
+$appArchive = Join-Path $bundleRoot 'application.tar'
+& git -C $root archive --format=tar "--output=$appArchive" $revision -- app assets modules plugins scripts src App.tsx index.ts app.json package.json package-lock.json react-native.config.js tsconfig.json vitest.config.mts LICENSE LICENSES THIRD_PARTY_NOTICES.md PRIVACY.md release/ANDROID_RUNTIME.tsv release/NATIVE_SOURCES.sha256 release/NATIVE_SOURCE_BUNDLE.md
+if ($LASTEXITCODE) { throw 'Application source export failed.' }
+$app = New-Item -ItemType Directory -Path (Join-Path $bundleRoot 'application')
+& tar.exe -xf $appArchive -C $app.FullName
+if ($LASTEXITCODE) { throw 'Application source extraction failed.' }
+Remove-Item -LiteralPath $appArchive
+foreach ($file in @('LICENSES','THIRD_PARTY_NOTICES.md','LICENSE','src/content/metroNotices.json','release/ANDROID_RUNTIME.tsv','release/NATIVE_SOURCES.sha256','scripts/ffmpeg-build.md')) {
+  Copy-Item -LiteralPath (Join-Path $app.FullName $file) -Destination $bundleRoot -Recurse
 }
-Copy-Item (Join-Path $root 'THIRD_PARTY_NOTICES.md') $bundleRoot
-Copy-Item (Join-Path $root 'LICENSE') $bundleRoot
-Copy-Item (Join-Path $root 'src/content/metroNotices.json') $bundleRoot
-Copy-Item (Join-Path $root 'release/ANDROID_RUNTIME.tsv') $bundleRoot
-Copy-Item (Join-Path $root 'release/NATIVE_SOURCES.sha256') $bundleRoot
-Copy-Item (Join-Path $root 'scripts/ffmpeg-build.md') $bundleRoot
-Copy-Item (Join-Path $root 'release/NATIVE_SOURCE_BUNDLE.md') (Join-Path $bundleRoot 'README.md')
+Copy-Item (Join-Path $app.FullName 'release/NATIVE_SOURCE_BUNDLE.md') (Join-Path $bundleRoot 'README.md')
+if (Compare-Object $pins (Get-Content (Join-Path $bundleRoot 'NATIVE_SOURCES.sha256'))) { throw 'Source pins differ from the commit.' }
+if ((Get-Content (Join-Path $app.FullName 'app.json') -Raw | ConvertFrom-Json).expo.android.versionCode -ne $code) { throw 'Version differs from the commit.' }
+Set-Content (Join-Path $bundleRoot 'REVISION.txt') -Value $revision -Encoding ascii
 
 $manifest = @(
   "Transmute Android code $code, ARM64 and ARMv7. Source SHA256 values below."

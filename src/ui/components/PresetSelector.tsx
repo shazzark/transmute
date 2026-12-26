@@ -1,5 +1,5 @@
 import React from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { resolveAvailability, type PresetAvailability } from '../../domain/encoders';
 import { PRESETS, type Preset, type PresetId } from '../../domain/presets';
@@ -20,10 +20,7 @@ export interface PresetSelectorProps {
 }
 
 /**
- * The output-format grid: every preset stays visible so the matrix never
- * changes shape. A preset this build cannot write is disabled and says so in
- * words; selection is also shown with a check mark, never by colour alone
- * (TR-20).
+ * Keep unavailable formats visible with the reason they cannot be written.
  */
 export function PresetSelector({
   selectedId,
@@ -94,6 +91,7 @@ function PresetTile({
   disabled,
   onSelect,
 }: PresetTileProps): React.JSX.Element {
+  const { fontScale } = useWindowDimensions();
   const accessibilityLabel = availability.available
     ? `${preset.label}, ${preset.detail}`
     : `${preset.label}, ${preset.detail}. Unavailable: ${availability.reason}`;
@@ -107,6 +105,7 @@ function PresetTile({
       onPress={() => onSelect(preset.id)}
       style={({ pressed }) => [
         styles.tile,
+        fontScale > 1.25 ? { flexBasis: '44%' } : null,
         preset.id === 'gif' || !availability.available ? { flexBasis: '100%' } : null,
         selected ? styles.tileSelected : null,
         pressed && !disabled ? styles.tilePressed : null,

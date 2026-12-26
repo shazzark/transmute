@@ -46,8 +46,8 @@ The source archives have been downloaded, their top-level copyright/license file
 this repository under `upstream/`, and a local 130 MB source bundle is prepared by
 `scripts/prepare-native-source-bundle.ps1`. It contains FFmpeg and LGPL dependency sources, all
 other linked native dependency sources, the v0.9.2 wrapper/build scripts, license files,
-checksums, and the relinking record. Source redistribution is complete once this bundle is attached
-to the beta release beside the corresponding public application source revision.
+checksums, the committed Android application source and the relinking record. Before distribution,
+make the matching archive and checksum available with the binaries and verify the download.
 
 The upstream v0.9.2 release's `build-info.txt` has a stale 0.8.0 version header. Its dependency
 versions and configure command agree with the v0.9.2 build script and its binaries archive

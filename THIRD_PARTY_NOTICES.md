@@ -4,10 +4,16 @@ Transmute's own source code is licensed under the MIT License (see `LICENSE`). T
 contains native code built from third-party projects, which keep their own licences. This file
 records what ships, under which terms, and how to obtain and relink the components.
 
-## Play code 4
+## Android APK and Play bundle, code 5
 
-Both ARM builds use munim-ffmpeg 0.9.2. See release/NATIVE_SOURCE_BUNDLE.md and scripts/ffmpeg-build.md for source and replacement instructions. You may modify the LGPL components and reverse engineer the combined work to debug those modifications. Keep these rights intact when distributing copies. The source package includes the wrapper build scripts and dependencies. The corresponding app source is available at https://github.com/shazzark/transmute. See release/ANDROID_RUNTIME.tsv for the Gradle inventory and src/content/metroNotices.json for additional offline notices. In the source package these files are at the top level.
+Both ARM builds use munim-ffmpeg 0.9.2. See release/NATIVE_SOURCE_BUNDLE.md and scripts/ffmpeg-build.md for source and replacement instructions. You may modify the LGPL components and reverse engineer the combined work to debug those modifications. Keep these rights intact when distributing copies. The accompanying archive includes the application source in application/, its revision in REVISION.txt, the wrapper build scripts and native dependencies. See release/ANDROID_RUNTIME.tsv for the Gradle inventory and src/content/metroNotices.json for additional offline notices.
 
+Keep the accompanying LICENSES/runtime/ files with distributions. They include the original Apache Commons Codec 1.10 and Commons IO 2.6 NOTICE files, the munim-ffmpeg 0.9.2 wrapper license and OkHttp 4.12.0's public suffix data notice with its source and Mozilla Public License links.
+
+The source archive is generated from the reviewed release commit and includes application source,
+lockfile, build scripts, pinned native dependency sources, wrapper source, license materials,
+revision and checksums. It is prepared locally under `.local-recovery/` and has not been published.
+The APK and AAB use the same source revision and upload certificate.
 ## Earlier ARMv7 beta
 
 **Status (2026-11-19):** all identified native license texts, including giflib 5.2.1 `COPYING`, are bundled under `LICENSES/` and displayed offline from Settings. The GIFLIB file matches the extracted file from Debian's 444187-byte versioned source archive (SHA-256 `31da5562f44c5f15d63340a09a4fd62b48c45620cd302f77a6d9acf0077879bd`); the COPYING SHA-256 is `0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e`. The ARMv7 native library matches the `munim-ffmpeg@0.9.2` archive SHA-256 pinned

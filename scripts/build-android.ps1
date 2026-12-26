@@ -3,10 +3,12 @@ param(
   [switch]$SkipPrebuild,
   [switch]$Release,
   [switch]$PlayBundle,
+  [switch]$IncludeApk,
   [string]$Architectures = 'armeabi-v7a'
 )
 
 $ErrorActionPreference = 'Stop'
+if ($IncludeApk -and !$PlayBundle) { throw '-IncludeApk requires -PlayBundle.' }
 
 if ($PlayBundle) {
   if ($PSBoundParameters.ContainsKey('Architectures')) { throw '-PlayBundle fixes both ARM architectures.' }
@@ -205,6 +207,7 @@ try {
     # SoLoader looks under lib/x86_64 on ARM translation systems. Extract the
     # selected ABI at install time so Android's native library directory works.
     $gradleArgs += @('-Dorg.gradle.jvmargs=-Xmx1024m -XX:MaxMetaspaceSize=384m', '-Pexpo.useLegacyPackaging=true', ':app:bundleRelease')
+    if ($IncludeApk) { $gradleArgs += ':app:assembleRelease' }
   } elseif ($Release) {
     $gradleArgs += @('clean', ':app:assembleRelease')
   } else {

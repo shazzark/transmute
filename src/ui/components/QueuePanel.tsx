@@ -66,7 +66,7 @@ function JobRow({
   readonly onSelect: () => void;
 }): React.JSX.Element {
   const status = queueStatusLabel(job);
-  const size = formatBytes(job.source.sizeBytes);
+  const size = job.output ? null : formatBytes(job.source.sizeBytes);
   const showBar = job.status === 'converting';
   const percent = job.indeterminate ? null : job.progress;
 

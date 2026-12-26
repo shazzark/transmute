@@ -143,7 +143,10 @@ describe('persistent result history', () => {
     const intact = record('intact', 'completed', 'intact/output.mp4');
     const harness = createHarness([missing, interrupted, intact]);
     harness.files.delete('missing/output.mp4');
-    const recovered = await recoverResultHistory(harness.ports);
+    const onInterrupted = vi.fn();
+    const recovered = await recoverResultHistory(harness.ports, onInterrupted);
+    await recoverResultHistory(harness.ports, onInterrupted);
+    expect(onInterrupted).toHaveBeenCalledTimes(1);
     expect(recovered.find((item) => item.id === 'interrupted')?.status).toBe('interrupted');
     expect(recovered.find((item) => item.id === 'missing')?.status).toBe('missing');
     expect(harness.files.has('intact/output.mp4')).toBe(true);

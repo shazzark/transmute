@@ -14,6 +14,10 @@ verbatim and displayed by the offline Settings notices screen:
 | `fresco-3.7.0-LICENSE` | <https://raw.githubusercontent.com/facebook/fresco/v3.7.0/LICENSE> | 3.7.0 |
 | `react-native-nitro-modules-0.37.1-LICENSE` | <https://raw.githubusercontent.com/mrousavy/nitro/v0.37.1/LICENSE> | 0.37.1 |
 | `llvm-NDK-27.1.12297006-LICENSE.txt` | <https://llvm.org/LICENSE.txt> | Android NDK 27.1.12297006 |
+| `commons-codec-1.10-NOTICE.txt` | Apache Commons Codec 1.10 `NOTICE` from resolved Maven artifact | 1.10 |
+| `commons-io-2.6-NOTICE.txt` | Apache Commons IO 2.6 `NOTICE` from resolved Maven artifact | 2.6 |
+| `okhttp-4.12.0-publicsuffix-NOTICE.txt` | OkHttp 4.12.0 notice for Public Suffix List data, including source and MPL 2.0 links | 4.12.0 |
+| `munim-ffmpeg-0.9.2-LICENSE` | `LICENSE` from the lockfile-selected npm package | 0.9.2 |
 
 The fetch script also copies the exact `LICENSE` files from the lockfile-installed React Native,
 Expo, Expo Modules Core, Gesture Handler, Screens, Reanimated, Worklets, and Safe Area Context
@@ -42,3 +46,7 @@ and the [Debian source-package record](https://bugs.debian.org/cgi-bin/bugreport
 size/signature and extracted path, then generates
 `src/content/nativeRuntimeLicenseTexts.ts` from the downloaded verbatim files and installed package
 licenses.
+
+Keep the four additional files above beside each Android distribution. They preserve the wrapper
+license and native-library notices found in the resolved release inputs. The OkHttp notice points
+to the Public Suffix List source and Mozilla Public License 2.0 terms.

@@ -103,10 +103,11 @@ export async function completeHistoryRecord(
 }
 
 /** Converts process-death rows to Interrupted and reconciles completed rows with disk. */
-export async function recoverResultHistory(ports: ResultHistoryPorts): Promise<readonly HistoryRecord[]> {
+export async function recoverResultHistory(ports: ResultHistoryPorts, onInterrupted?: () => void): Promise<readonly HistoryRecord[]> {
   const interruptedIds = await ports.repository.listConvertingIds();
   for (const id of interruptedIds) await ports.files.removeRecordFiles(id);
   await ports.repository.markInterrupted(interruptedIds);
+  if (interruptedIds.length > 0) onInterrupted?.();
 
   const records = await ports.repository.list();
   for (const record of records) {
