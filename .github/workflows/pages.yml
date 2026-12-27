@@ -1,11 +1,8 @@
-name: Deploy Transmute website
+name: Optional GitHub Pages deployment
 
+# Production hosting is Vercel via its GitHub integration.
+# Run this optional workflow only after configuring GitHub Pages.
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'website/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
