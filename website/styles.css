@@ -330,3 +330,11 @@ p a:not(.button), .availability a { text-decoration:underline; text-underline-of
 #website-privacy-heading { font-size:clamp(28px,3.7vw,44px); line-height:1.2; letter-spacing:-.035em; }
 #website-privacy-heading em { display:inline; }
 @media(min-width:1000px) { #website-privacy-heading { white-space:nowrap; } }
+
+/* Keep privacy available without a full-height marketing section. */
+.website-privacy-compact { margin-block:0 48px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+.website-privacy-compact summary { display:list-item; padding:22px 4px; cursor:pointer; color:#d4e2df; font-size:14px; }
+.privacy-summary-note { margin-left:24px; color:#a7bdbb; font-size:12px; }
+.privacy-detail-copy { max-width:900px; padding:0 4px 18px; color:#adbfbe; font-size:13px; line-height:1.85; }
+.privacy-detail-copy a { text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:600px) { .privacy-summary-note { display:block; margin:8px 0 0 18px; } .website-privacy-compact { margin-bottom:32px; } }
