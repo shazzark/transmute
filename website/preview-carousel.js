@@ -10,7 +10,6 @@
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let current = 0;
   let paused = motion.matches;
-  let hovering = false;
   let visible = false;
   let timer = null;
   const stop = () => { if (timer !== null) window.clearInterval(timer); timer = null; };
@@ -22,21 +21,17 @@
   };
   const sync = () => {
     stop();
-    toggle.textContent = paused ? "Play slideshow" : "Pause slideshow";
+    toggle.textContent = paused ? "▶ Play" : "Ⅱ Pause";
+    toggle.setAttribute("aria-label", paused ? "Play app preview animation" : "Pause app preview animation");
     toggle.setAttribute("aria-pressed", String(paused));
-    if (!paused && !hovering && visible && !document.hidden) {
+    if (!paused && visible && !document.hidden) {
       timer = window.setInterval(() => show(current + 1), 5000);
     }
   };
-  const manual = (index) => { paused = true; show(index); sync(); };
+  const manual = (index) => { show(index); sync(); };
   root.querySelectorAll("[data-preview-controls]").forEach(el => { el.hidden = false; });
   steps.forEach((step, i) => step.addEventListener("click", () => manual(i)));
-  root.querySelector("[data-preview-prev]").addEventListener("click", () => manual(current - 1));
-  root.querySelector("[data-preview-next]").addEventListener("click", () => manual(current + 1));
   toggle.addEventListener("click", () => { paused = !paused; sync(); });
-  root.addEventListener("mouseenter", () => { hovering = true; sync(); });
-  root.addEventListener("mouseleave", () => { hovering = false; sync(); });
-  root.addEventListener("focusin", () => { paused = true; sync(); });
   document.addEventListener("visibilitychange", sync);
   motion.addEventListener("change", () => { if (motion.matches) paused = true; sync(); });
   if ("IntersectionObserver" in window) {

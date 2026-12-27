@@ -284,3 +284,43 @@ p a:not(.button), .availability a { text-decoration:underline; text-underline-of
  .preview-description { min-height:0; }
 }
 @media(prefers-reduced-motion:reduce) { .preview-slide svg { animation:none; } }
+
+/* Continuous preview and a focused support area. */
+.preview-autoplay { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1px solid var(--line); color:#a6bdba; font-size:12px; }
+.preview-autoplay button { min-height:44px; padding:8px 14px; border:1px solid #35564d; border-radius:999px; background:#142b25; color:var(--ink); font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; }
+.preview-autoplay button:hover { border-color:var(--accent); }
+.preview-autoplay button:focus-visible { outline:3px solid var(--amber); outline-offset:4px; }
+.preview-provenance { margin-top:16px; color:#9fb4b6; font-size:11px; }
+.preview-provenance summary,.feedback-help summary { cursor:pointer; min-height:32px; padding-block:6px; }
+.preview-provenance p { max-width:400px; }
+.feedback-section { border-top:1px solid var(--line); }
+.feedback-intro { max-width:680px; margin-bottom:32px; }
+.feedback-intro h2 { font-size:clamp(36px,4.4vw,56px); }
+.feedback-intro .body-copy { margin-bottom:0; }
+.feedback-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.feedback-card { min-width:0; display:flex; flex-direction:column; align-items:flex-start; padding:32px; border:1px solid var(--line); border-radius:23px; background:linear-gradient(135deg,#172a30,#101b21); }
+.feedback-email { border-color:#3a6e5e; background:linear-gradient(135deg,#193c32,#11251f); }
+.feedback-icon { display:grid; place-items:center; width:48px; height:48px; margin-bottom:26px; border:1px solid #48675c; border-radius:14px; color:var(--amber); font-size:26px; }
+.feedback-card .eyebrow { font-size:10px; margin-bottom:10px; }
+.feedback-card h3 { margin:0; font-size:26px; line-height:1.2; letter-spacing:-.035em; }
+.feedback-card p:not(.eyebrow) { color:#b8c8c9; font-size:15px; line-height:1.8; margin:16px 0 24px; }
+.feedback-card .button { margin-top:auto; gap:22px; }
+.feedback-meta { color:#a9bcba; font-size:11px; margin-top:12px; }
+.feedback-checklist { margin-top:26px; padding:24px 28px; border:1px solid var(--line); border-radius:18px; background:#0c191e; }
+.feedback-checklist > p { margin:0 0 22px; font-weight:600; font-size:15px; }
+.feedback-checklist > div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.feedback-checklist span { display:grid; grid-template-columns:30px 1fr; align-content:start; gap:4px 8px; }
+.feedback-checklist b { grid-row:span 2; color:var(--amber); font:12px Consolas,monospace; padding-top:4px; }
+.feedback-checklist strong { font-size:14px; }
+.feedback-checklist small { color:#a6bbbf; font-size:12px; line-height:1.7; }
+.feedback-help { margin-top:20px; color:#afc0c3; font-size:13px; line-height:1.8; }
+.feedback-help a { text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:650px) {
+ .feedback-grid { grid-template-columns:1fr; gap:14px; }
+ .feedback-card { padding:26px 22px; }
+ .feedback-card .button { width:100%; }
+ .feedback-card h3 { font-size:24px; }
+ .feedback-checklist { padding:22px; }
+ .feedback-checklist > div { grid-template-columns:1fr; gap:18px; }
+ .preview-autoplay { font-size:11px; }
+}
