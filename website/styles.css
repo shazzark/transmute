@@ -324,3 +324,9 @@ p a:not(.button), .availability a { text-decoration:underline; text-underline-of
  .feedback-checklist > div { grid-template-columns:1fr; gap:18px; }
  .preview-autoplay { font-size:11px; }
 }
+
+/* Keep the privacy heading inline on wide screens without forcing mobile overflow. */
+#website-privacy .section-heading { width:100%; }
+#website-privacy-heading { font-size:clamp(28px,3.7vw,44px); line-height:1.2; letter-spacing:-.035em; }
+#website-privacy-heading em { display:inline; }
+@media(min-width:1000px) { #website-privacy-heading { white-space:nowrap; } }

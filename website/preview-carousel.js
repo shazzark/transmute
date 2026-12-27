@@ -4,7 +4,6 @@
   if (!root) return;
   const slides = [...root.querySelectorAll("[data-preview-slide]")];
   const steps = [...root.querySelectorAll("[data-preview-index]")];
-  const toggle = root.querySelector("[data-preview-toggle]");
   const description = root.querySelector("[data-preview-description]");
   const descriptions = ["Video, audio, GIF and subtitle shortcuts, with recent results ready to reopen.","Pick a video and select an output format. Available encoders are shown in the app.","See completed conversions and open their results. This preview shows a finished queue.","Find audio, video and subtitles on your device, then save, share or read them."];
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -21,9 +20,6 @@
   };
   const sync = () => {
     stop();
-    toggle.textContent = paused ? "▶ Play" : "Ⅱ Pause";
-    toggle.setAttribute("aria-label", paused ? "Play app preview animation" : "Pause app preview animation");
-    toggle.setAttribute("aria-pressed", String(paused));
     if (!paused && visible && !document.hidden) {
       timer = window.setInterval(() => show(current + 1), 5000);
     }
@@ -31,7 +27,6 @@
   const manual = (index) => { show(index); sync(); };
   root.querySelectorAll("[data-preview-controls]").forEach(el => { el.hidden = false; });
   steps.forEach((step, i) => step.addEventListener("click", () => manual(i)));
-  toggle.addEventListener("click", () => { paused = !paused; sync(); });
   document.addEventListener("visibilitychange", sync);
   motion.addEventListener("change", () => { if (motion.matches) paused = true; sync(); });
   if ("IntersectionObserver" in window) {
