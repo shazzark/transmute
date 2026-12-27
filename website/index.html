@@ -74,12 +74,8 @@
             <button type="button" class="preview-step" data-preview-index="3" aria-pressed="false"><span class="preview-number">04</span><span><strong>Results</strong><span>Keep the finished files close.</span></span></button>
             </div>
             <p class="body-copy preview-description" data-preview-description>Video, audio, GIF and subtitle shortcuts, with recent results ready to reopen.</p>
-            <div class="preview-controls" data-preview-controls hidden>
-              <button type="button" class="button button-outline" data-preview-prev aria-label="Previous app screen">←</button>
-              <button type="button" class="button button-outline" data-preview-toggle aria-pressed="false">Pause slideshow</button>
-              <button type="button" class="button button-outline" data-preview-next aria-label="Next app screen">→</button>
-            </div>
-            <p class="gallery-note">Edited app previews; temporary notices removed.</p>
+            <div class="preview-autoplay" data-preview-controls hidden><span>Automatic preview · 5 seconds per screen</span><button type="button" data-preview-toggle aria-pressed="false" aria-label="Pause app preview animation">Ⅱ Pause</button></div>
+            <details class="preview-provenance"><summary>About these previews</summary><p>Edited app previews based on owner-supplied screenshots. Temporary notices were removed.</p></details>
             <noscript><p class="body-copy">Enable JavaScript to browse the other app screens.</p></noscript>
           </div>
         </div>
@@ -131,19 +127,21 @@
         <p class="body-copy">Questions or want your signup removed? <a href="mailto:chidozinnam@gmail.com">Contact shazzark</a>. The signup opens Google Forms; your answers are stored there, not in the Android app.</p>
       </section>
 
-      <section id="feedback" class="section wrap" aria-labelledby="feedback-heading">
-        <div class="section-heading"><p class="eyebrow">YOUR FEEDBACK MAKES IT BETTER</p><h2 id="feedback-heading">Something stuck?<br><em>Tell us what happened.</em></h2><p class="body-copy">Bugs, confusing buttons or a format that did not work: we want to hear about it. You can also tell us what worked well or suggest an improvement.</p></div>
-        <ol class="body-copy">
-          <li><strong>Your setup:</strong> app version from Settings, phone model and Android version.</li>
-          <li><strong>Your steps:</strong> what you tapped and the input/output formats, without private filenames.</li>
-          <li><strong>The outcome:</strong> what you expected, what happened, and any exact error message.</li>
-        </ol>
-        <div class="hero-actions">
-          <a class="button button-bright" href="mailto:chidozinnam@gmail.com?subject=Transmute%20beta%20feedback&amp;body=App%20version%3A%0APhone%20model%3A%0AAndroid%20version%3A%0ASteps%20to%20reproduce%20(include%20input%2Foutput%20formats%2C%20without%20private%20filenames)%3A%0AExpected%20result%3A%0AActual%20result%20%2F%20exact%20error%3A%0A%0ARemove%20personal%20information%20from%20screenshots.%20Do%20not%20attach%20private%20media%2C%20subtitle%20contents%2C%20passwords%20or%20signing%20keys.">Email feedback</a>
-          <a class="button button-outline" href="https://github.com/shazzark/transmute/issues/new?title=Beta%20feedback%3A%20&amp;body=App%20version%3A%0APhone%20model%3A%0AAndroid%20version%3A%0ASteps%20to%20reproduce%20(include%20input%2Foutput%20formats%2C%20without%20private%20filenames)%3A%0AExpected%20result%3A%0AActual%20result%20%2F%20exact%20error%3A%0A%0ARemove%20personal%20information%20from%20screenshots.%20Do%20not%20attach%20private%20media%2C%20subtitle%20contents%2C%20passwords%20or%20signing%20keys.">Report on GitHub</a>
+      <section id="feedback" class="section wrap feedback-section" aria-labelledby="feedback-heading">
+        <div class="feedback-intro"><p class="eyebrow">SMALL REPORTS. BETTER CONVERSIONS.</p><h2 id="feedback-heading">Help shape<br><em>what comes next.</em></h2><p class="body-copy">Something not working? Have an idea? Choose how you would like to get in touch.</p></div>
+        <div class="feedback-grid">
+          <article class="feedback-card feedback-email">
+            <span class="feedback-icon" aria-hidden="true">✉</span><p class="eyebrow">NO GITHUB ACCOUNT NEEDED</p><h3>Send a quick message</h3><p>Share a problem, a suggestion, or what worked well. Your email draft includes a few prompts to help.</p><a class="button button-bright" href="mailto:chidozinnam@gmail.com?subject=Transmute%20beta%20feedback&amp;body=App%20version%3A%0APhone%20model%3A%0AAndroid%20version%3A%0ASteps%20to%20reproduce%20(include%20input%2Foutput%20formats%2C%20without%20private%20filenames)%3A%0AExpected%20result%3A%0AActual%20result%20%2F%20exact%20error%3A%0A%0ARemove%20personal%20information%20from%20screenshots.%20Do%20not%20attach%20private%20media%2C%20subtitle%20contents%2C%20passwords%20or%20signing%20keys.">Email shazzark <span aria-hidden="true">↗</span></a><span class="feedback-meta">Opens your email app · Review before sending</span>
+          </article>
+          <article class="feedback-card">
+            <span class="feedback-icon" aria-hidden="true">⌘</span><p class="eyebrow">FOR BUGS YOU CAN REPRODUCE</p><h3>Start a GitHub issue</h3><p>Describe the steps and follow the discussion as the issue is investigated. A GitHub account is required.</p><a class="button button-outline" href="https://github.com/shazzark/transmute/issues/new?title=Beta%20feedback%3A%20&amp;body=App%20version%3A%0APhone%20model%3A%0AAndroid%20version%3A%0ASteps%20to%20reproduce%20(include%20input%2Foutput%20formats%2C%20without%20private%20filenames)%3A%0AExpected%20result%3A%0AActual%20result%20%2F%20exact%20error%3A%0A%0ARemove%20personal%20information%20from%20screenshots.%20Do%20not%20attach%20private%20media%2C%20subtitle%20contents%2C%20passwords%20or%20signing%20keys.">Report a bug <span aria-hidden="true">↗</span></a><span class="feedback-meta">Public report · Review before submitting</span>
+          </article>
         </div>
-        <p class="body-copy">Both options open a draft you can review before sending. Email needs a configured mail app; you can also write directly to <a href="mailto:chidozinnam@gmail.com">chidozinnam@gmail.com</a>. GitHub requires an account, and issues are public.</p>
-        <p class="body-copy">Only attach screenshots with personal information removed. Do not send private videos, audio, subtitle contents, passwords or signing keys. You do not need to delete Results or reinstall the app to report a problem.</p>
+        <div class="feedback-checklist" aria-label="Useful details for your report">
+          <p>Three details make a difference</p>
+          <div><span><b>01</b><strong>Your setup</strong><small>App version, phone and Android version</small></span><span><b>02</b><strong>Your steps</strong><small>What you tapped and the output format</small></span><span><b>03</b><strong>What happened</strong><small>Expected result and the exact error</small></span></div>
+        </div>
+        <details class="feedback-help"><summary>Privacy and other ways to contact us</summary><p>No email app configured? Write directly to <a href="mailto:chidozinnam@gmail.com">chidozinnam@gmail.com</a>. Remove personal details from screenshots and never attach private media, subtitle contents, passwords or signing keys. You do not need to delete Results or reinstall Transmute to report a problem.</p></details>
       </section>
 
       <section id="website-privacy" class="section wrap" aria-labelledby="website-privacy-heading">
