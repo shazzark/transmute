@@ -46,10 +46,43 @@
 
       <section id="app-preview" class="section wrap" aria-labelledby="preview-heading">
         <div class="section-heading split-heading"><div><p class="eyebrow">MEET YOUR NEW MEDIA TOOLBOX</p><h2 id="preview-heading">A place for every<br><em>part of the process.</em></h2></div><p class="body-copy">Choose a format, follow the queue, then find your finished files in Results. Simple tools, all in one app.</p></div>
-        <div class="gallery-scroll" tabindex="0" role="region" aria-label="App preview gallery. Scroll horizontally on smaller screens.">
-          <img class="app-gallery" src="images/app-preview-gallery.png" width="1774" height="887" loading="lazy" alt="Edited previews of Transmute Home, Convert, completed Queue, and Results with audio and subtitle files. Temporary notices removed.">
+        <div class="app-carousel" data-app-carousel role="region" aria-roledescription="carousel" aria-label="Explore Transmute screens">
+          <div class="preview-stage">
+            <figure class="preview-slide" data-preview-slide aria-label="1 of 4: Home">
+              <svg viewBox="41 24 398 755" role="img" aria-label="Edited Transmute Home screen" focusable="false"><image href="images/app-preview-gallery.png" width="1774" height="887"/></svg>
+              <figcaption>Home</figcaption>
+            </figure>
+            <figure class="preview-slide" hidden data-preview-slide aria-label="2 of 4: Convert">
+              <svg viewBox="473 24 398 755" role="img" aria-label="Edited Transmute Convert screen" focusable="false"><image href="images/app-preview-gallery.png" width="1774" height="887"/></svg>
+              <figcaption>Convert</figcaption>
+            </figure>
+            <figure class="preview-slide" hidden data-preview-slide aria-label="3 of 4: Queue">
+              <svg viewBox="905 24 398 755" role="img" aria-label="Edited Transmute Queue screen" focusable="false"><image href="images/app-preview-gallery.png" width="1774" height="887"/></svg>
+              <figcaption>Queue</figcaption>
+            </figure>
+            <figure class="preview-slide" hidden data-preview-slide aria-label="4 of 4: Results">
+              <svg viewBox="1337 24 398 755" role="img" aria-label="Edited Transmute Results screen" focusable="false"><image href="images/app-preview-gallery.png" width="1774" height="887"/></svg>
+              <figcaption>Results</figcaption>
+            </figure>
+          </div>
+          <div class="preview-details">
+            <p class="eyebrow">ONE APP. FOUR STEPS.</p>
+            <div class="preview-steps" data-preview-controls hidden>
+            <button type="button" class="preview-step" data-preview-index="0" aria-pressed="true"><span class="preview-number">01</span><span><strong>Home</strong><span>Your tools, together.</span></span></button>
+            <button type="button" class="preview-step" data-preview-index="1" aria-pressed="false"><span class="preview-number">02</span><span><strong>Convert</strong><span>Choose your next format.</span></span></button>
+            <button type="button" class="preview-step" data-preview-index="2" aria-pressed="false"><span class="preview-number">03</span><span><strong>Queue</strong><span>Follow every conversion.</span></span></button>
+            <button type="button" class="preview-step" data-preview-index="3" aria-pressed="false"><span class="preview-number">04</span><span><strong>Results</strong><span>Keep the finished files close.</span></span></button>
+            </div>
+            <p class="body-copy preview-description" data-preview-description>Video, audio, GIF and subtitle shortcuts, with recent results ready to reopen.</p>
+            <div class="preview-controls" data-preview-controls hidden>
+              <button type="button" class="button button-outline" data-preview-prev aria-label="Previous app screen">←</button>
+              <button type="button" class="button button-outline" data-preview-toggle aria-pressed="false">Pause slideshow</button>
+              <button type="button" class="button button-outline" data-preview-next aria-label="Next app screen">→</button>
+            </div>
+            <p class="gallery-note">Edited app previews; temporary notices removed.</p>
+            <noscript><p class="body-copy">Enable JavaScript to browse the other app screens.</p></noscript>
+          </div>
         </div>
-        <p class="gallery-note">Home · Convert · Queue · Results <span>Edited app previews; temporary notices removed. Swipe to explore on smaller screens.</span></p>
       </section>
 
       <section id="features" class="section wrap">
@@ -123,5 +156,6 @@
       <section class="closing"><div class="wrap closing-inner"><p class="eyebrow">KEEP IT LOCAL</p><h2>Convert it.<br><em>Keep moving.</em></h2><div><a class="button button-outline" href="https://github.com/shazzark/transmute/releases/download/v0.2.0-beta.1/transmute-v0.2.0-beta.1.apk">Download Android APK</a><a class="button button-bright" href="https://github.com/shazzark/transmute">View source</a></div></div></section>
     </main>
     <footer class="wrap footer"><a class="brand" href="#top"><img class="brand-icon" src="favicon.png" alt=""> Transmute</a><span>Made by shazzark. Your media stays yours.</span><div><a href="#feedback">Feedback</a> · <a href="#website-privacy">Website privacy</a> · <a href="https://github.com/shazzark/transmute/blob/main/PRIVACY.md">App privacy</a> · <a href="https://github.com/shazzark/transmute">GitHub</a></div></footer>
+    <script defer src="preview-carousel.js"></script>
   </body>
 </html>
