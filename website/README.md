@@ -1,13 +1,17 @@
 # Transmute website
 
-This is a static, dependency-free landing page. Preview it from the repository root with:
+Static, dependency-free landing page. Preview from the repository root:
 
 ```powershell
 python -m http.server 4173 --directory website
 ```
 
-Then open <http://localhost:4173>. The page uses locally stored Samsung A13 verification media in `images/`. The Android beta download is marked as coming soon until a verified release asset is available; GitHub source links remain available.
+Open http://localhost:4173. The download buttons link to the versioned public GitHub APK. Tester signup opens the owner's Google Form; responses are not stored on the website. No environment variables, database or admin login are needed.
 
-## Deploy with Vercel
+## Media
 
-Deploy `website/` as a static site in Vercel, reusing the Transmute project if one exists. Set Root Directory to `website`, Framework Preset to `Other`, leave Build Command blank, and set Output Directory to `.`. No environment variables are required. The page currently says Android beta coming soon and links to the GitHub source; update it only after a downloadable release exists.
+`images/app-preview-gallery.png` is an AI-edited presentation of owner-supplied app screenshots: transient notification/recovery notices were removed. It is labelled as edited, not raw QA evidence. It is not a replacement for device acceptance evidence. Other demonstration media in `images/` comes from earlier A13 verification. `images/brand-mark.png` and `favicon.png` reuse the Android project's branding.
+
+## Vercel
+
+Reuse the existing project: Root Directory `website`, Framework Preset `Other`, no Build Command, Output Directory `.`. Deployment follows the connected Git branch. No APK is stored in this website directory; GitHub Releases hosts the download and corresponding-source materials.
