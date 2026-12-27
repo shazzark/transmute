@@ -15,3 +15,11 @@ Open http://localhost:4173. The download buttons link to the versioned public Gi
 ## Vercel
 
 Reuse the existing project: Root Directory `website`, Framework Preset `Other`, no Build Command, Output Directory `.`. Deployment follows the connected Git branch. No APK is stored in this website directory; GitHub Releases hosts the download and corresponding-source materials.
+
+## Website analytics
+
+Enable Web Analytics in the existing Vercel project's Analytics tab, then deploy. The plain-HTML integration loads `/_vercel/insights/script.js` once; no npm dependency or API key is needed. This path is supplied by Vercel after analytics is enabled and a deployment completes; it is not a local file.
+
+After merging, visit the production site, confirm the analytics script and view request succeed in browser developer tools, and check the Vercel Analytics dashboard. Local static preview cannot supply Vercel's analytics endpoint. Collection is not verified until a real visit appears in the dashboard.
+
+This setup records basic website page views only. It does not send custom events, download clicks, signup answers or Android app events. Custom event tracking is excluded because the current Vercel Hobby plan does not support it. A visit is not an installation or unique app user. The website includes a separate privacy disclosure; the offline Android app's privacy policy is unchanged.
