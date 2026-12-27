@@ -287,7 +287,7 @@ p a:not(.button), .availability a { text-decoration:underline; text-underline-of
 
 /* Continuous preview and a focused support area. */
 .preview-autoplay { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:12px; border-top:1px solid var(--line); color:#a6bdba; font-size:12px; }
-.preview-autoplay button { min-height:44px; padding:8px 14px; border:1px solid #35564d; border-radius:999px; background:#142b25; color:var(--ink); font:600 12px inherit; cursor:pointer; }
+.preview-autoplay button { min-height:44px; padding:8px 14px; border:1px solid #35564d; border-radius:999px; background:#142b25; color:var(--ink); font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; }
 .preview-autoplay button:hover { border-color:var(--accent); }
 .preview-autoplay button:focus-visible { outline:3px solid var(--amber); outline-offset:4px; }
 .preview-provenance { margin-top:16px; color:#9fb4b6; font-size:11px; }
